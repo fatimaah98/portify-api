@@ -1,0 +1,267 @@
+[
+    {
+        "_id": {
+            "$oid": "699839802e5d468ff50b605e"
+        },
+        "email": "fatimah.nassari98@gmail.com",
+        "phone": "09050690417",
+        "password": "$2b$10$RRI4JeyqDSDjkBCyk0L9P.0UtRW6T/SBruziBN0Ch7Fsq/LirkaOu",
+        "host": "fatemeh-nassari.ir",
+        "fullname": "فاطمه نصاری زاده",
+        "tenentId": {
+            "$oid": "699839802e5d468ff50b605c"
+        },
+        "avatar": "uploads/699839802e5d468ff50b605c/images/b5cd1396-c36d-4c1d-a1e1-9b0ce637a002.webp",
+        "logo": "uploads/699839802e5d468ff50b605c/images/ea18405d-cf61-44bd-a5f1-76f00ff79d76.webp",
+        "jobTitle": "برنامه نویس وب | فرانت اند",
+        "location": "قم",
+        "exprience": "۳ سال تجربه کار در حوزه فرانت و استک NUXT",
+        "about": "من توسعه‌دهنده وب متخصص در طراحی و پیاده‌سازی وب‌سایت‌های مدرن، سریع و سئو محور هستم و با بهره‌گیری از تکنولوژی‌های به‌روز مانند Nuxt.js، Vue.js، Node.js و Express، راهکارهای حرفه‌ای و مقیاس‌پذیر برای کسب‌وکارها ارائه می‌دهم. تمرکز من بر توسعه وب‌سایت‌های شرکتی، شخصی و استارتاپی با معماری استاندارد، امنیت بالا و بهینه‌سازی عملکرد است تا علاوه بر تجربه کاربری عالی، جایگاه بهتری در نتایج جستجوی گوگل کسب کنند. اگر به دنبال طراحی سایت حرفه‌ای، توسعه اختصاصی و زیرساخت فنی قدرتمند برای رشد آنلاین برند خود هستید، می‌توانم همراه مطمئن شما در این مسیر باشم. ",
+        "status": "active",
+        "activeStatus": true,
+        "qoute": "ارتباط از طریق ایمیل ",
+        "skills": [
+            {
+                "label": "Nuxt",
+                "value": "70",
+                "_id": {
+                    "$oid": "699b75625953871f35eb5a9f"
+                }
+            },
+            {
+                "label": "Vue",
+                "value": "70",
+                "_id": {
+                    "$oid": "699b75625953871f35eb5aa0"
+                }
+            },
+            {
+                "label": "Html, css",
+                "value": "80",
+                "_id": {
+                    "$oid": "699b75625953871f35eb5aa1"
+                }
+            },
+            {
+                "label": "Tailwind css",
+                "value": "80",
+                "_id": {
+                    "$oid": "699b75625953871f35eb5aa2"
+                }
+            },
+            {
+                "label": "Express js",
+                "value": "50",
+                "_id": {
+                    "$oid": "699b75625953871f35eb5aa3"
+                }
+            },
+            {
+                "label": "Mongo db",
+                "value": "50",
+                "_id": {
+                    "$oid": "699b75625953871f35eb5aa4"
+                }
+            },
+            {
+                "label": "Pwa",
+                "value": "60",
+                "_id": {
+                    "$oid": "699b75625953871f35eb5aa5"
+                }
+            }
+        ],
+        "createdAt": {
+            "$date": "2026-02-20T10:37:52.415Z"
+        },
+        "updatedAt": {
+            "$date": "2026-05-10T15:57:44.040Z"
+        },
+        "__v": 0
+    },
+    {
+        "_id": {
+            "$oid": "6998be0266d66fc19460034d"
+        },
+        "email": "online-php2007@gmail.com",
+        "phone": "09028340648",
+        "password": "$2b$10$Y.j5o4POkiyfeWj0ugH3We.XQ.SdSBPPTekULSrPAMligSr0mgwUa",
+        "fullname": "محمد نصاری زاده",
+        "host": "my-nassari.portify.ir",
+        "tenentId": {
+            "$oid": "6998be0266d66fc19460034b"
+        },
+        "avatar": "uploads/6998be0266d66fc19460034b/images/af291ed7-85f4-4067-a9c8-bbcfa8054f77.webp",
+        "logo": "",
+        "jobTitle": "PHP Laravel",
+        "location": "قم",
+        "exprience": "از اردیبهشت سال ۱۴۰۴ شروع به فعالیت کردم تاکنون",
+        "about": "محمد نصاری‌زاده، 19 ساله، فعالیت حرفه‌ای خود را به‌عنوان برنامه‌نویس PHP با تمرکز بر فریم‌ورک Laravel از اواخر اردیبهشت 1404 در شرکت ساوالان آغاز کرده‌ام و تا اواخر اسفند 1404 در این مجموعه مشغول به کار بوده‌ام. در چهار ماه ابتدایی به‌صورت کارآموز فعالیت داشتم و پس از پایان دوره کارآموزی، همکاری خود را با دریافت حقوق ماهیانه 10 میلیون تومان ادامه دادم.\n\nدر حال حاضر در سطح Junior در حوزه توسعه با Laravel فعالیت می‌کنم و تاکنون در پیاده‌سازی چند پروژه عملی مشارکت داشته‌ام، از جمله:\n\nتوسعه یک سیستم مدیریت وظایف روزانه (Tasks) مبتنی بر Blade جهت برنامه‌ریزی و ثبت فعالیت‌های روزمره که همچنان در حال تکمیل است.\n\nمشارکت در پیاده‌سازی سامانه دولتی مرتبط با طب کار با عنوان «Mediwork».\n\nتوسعه بخش‌های تکمیلی مرتبط با پروژه طب کار، شامل ماژول‌های اندازه‌گیری ارگونومی و شاخص‌های وابسته.\n\nبا وجود قرار داشتن در سطح جونیور، همواره در مسیر یادگیری مستمر، ارتقای مهارت‌های فنی و افزایش کیفیت پیاده‌سازی پروژه‌ها تلاش می‌کنم.",
+        "status": "open-to-work",
+        "activeStatus": true,
+        "qoute": "از ساعت 10 صبح تا 10 شب پاسخگوی شما هستم.",
+        "skills": [
+            {
+                "label": "PHP",
+                "value": "40",
+                "_id": {
+                    "$oid": "69a00352e181193deb8503a6"
+                }
+            },
+            {
+                "label": "Laravel",
+                "value": "40",
+                "_id": {
+                    "$oid": "69a00352e181193deb8503a7"
+                }
+            },
+            {
+                "label": "Mysql ",
+                "value": "70",
+                "_id": {
+                    "$oid": "69a00352e181193deb8503a8"
+                }
+            },
+            {
+                "label": "Git",
+                "value": "60",
+                "_id": {
+                    "$oid": "69a00352e181193deb8503a9"
+                }
+            },
+            {
+                "label": "Blade",
+                "value": "90",
+                "_id": {
+                    "$oid": "699ab1cbb1d2963e09e84622"
+                }
+            }
+        ],
+        "createdAt": {
+            "$date": "2026-02-20T20:03:14.552Z"
+        },
+        "updatedAt": {
+            "$date": "2026-05-06T06:10:47.929Z"
+        },
+        "__v": 0
+    },
+    {
+        "_id": {
+            "$oid": "6999c296bd4c8806d05ca1ab"
+        },
+        "email": "zeynabfatemi90@gmail.com",
+        "phone": "09931005604",
+        "password": "$2b$10$ZYMcj.PEhWpBI3C8JaINge8sJq4J/n.FvIQSupTqemOdFmFncsr7u",
+        "fullname": "زینب فاطمی",
+        "host": "zeinab-fatemi.ir",
+        "tenentId": {
+            "$oid": "6999c296bd4c8806d05ca1a9"
+        },
+        "avatar": "uploads/6999c296bd4c8806d05ca1a9/images/9a5e880a-77f3-4381-ac49-03d00b36f68f.webp",
+        "logo": "",
+        "jobTitle": "SEO",
+        "location": "تهران",
+        "exprience": "1 سال",
+        "about": "من یک کارشناس جونیور سئو هستم که مسیر حرفه ای خودم را با راه اندازی و مدیریت یک وبسایت شخصی شروع کردم. سئو برای من فقط یک مهارت فنی نیست، بلکه ترکیبی از تحلیل، خلاقیت و درک رفتار کاربر است.\n\nبه تحقیق کلمات کلیدی، بررسی رقبا و بهینه سازی ساختار صفحات علاقه دارم و سعی می کنم همیشه دلیل پشت هر اقدام را بفهمم، نه اینکه صرفا یک چک لیست را اجرا کنم.\n\nدر حال یادگیری مداوم هستم و هدفم این است که قدم به قدم به یک متخصص سئو حرفه ای و نتیجه محور تبدیل شوم.\n",
+        "status": "open-to-work",
+        "activeStatus": true,
+        "qoute": "",
+        "skills": [
+            {
+                "label": "سئو سایت",
+                "value": "30",
+                "_id": {
+                    "$oid": "6999f1bb7e731299902b6305"
+                }
+            },
+            {
+                "label": "وردپرس",
+                "value": "60",
+                "_id": {
+                    "$oid": "69e5f61ed9a7412b6d933160"
+                }
+            },
+            {
+                "label": "فتوشاپ",
+                "value": "20",
+                "_id": {
+                    "$oid": "699e0aefe181193deb84fe27"
+                }
+            },
+            {
+                "label": "تولید محتوا سئو شده",
+                "value": "50",
+                "_id": {
+                    "$oid": "699e0aefe181193deb84fe28"
+                }
+            }
+        ],
+        "createdAt": {
+            "$date": "2026-02-21T14:35:02.616Z"
+        },
+        "updatedAt": {
+            "$date": "2026-04-20T09:47:10.484Z"
+        },
+        "__v": 0
+    },
+    {
+        "_id": {
+            "$oid": "699e0483e181193deb84fd93"
+        },
+        "email": "pegah.moradi2001@gmail.com",
+        "phone": "09182502721",
+        "password": "eyJhbGciOiJIUzI1NiJ9.MTIzNDU2Nzg5.SOcopGg-g-RjItWlQIjverVitkT3ojI8Lu---M6XrIo",
+        "fullname": "پگاه مرادی",
+        "host": "pegah-moradi.portify.ir",
+        "tenentId": {
+            "$oid": "699e0483e181193deb84fd91"
+        },
+        "avatar": "",
+        "logo": "",
+        "jobTitle": "",
+        "location": "",
+        "exprience": "",
+        "about": "",
+        "status": "",
+        "activeStatus": true,
+        "qoute": "",
+        "skills": [],
+        "createdAt": {
+            "$date": "2026-02-24T20:05:23.603Z"
+        },
+        "updatedAt": {
+            "$date": "2026-02-24T20:05:23.603Z"
+        },
+        "__v": 0
+    },
+    {
+        "_id": {
+            "$oid": "699f02a7e181193deb8500cc"
+        },
+        "email": "hamed.elahifar@gmail.com",
+        "phone": "09124759164",
+        "password": "eyJhbGciOiJIUzI1NiJ9.UCFwYXNzd2QuMTE.L0sr93-IVhwhNVHAPzcIqvzJh_zjQ3A9BuIIA5rT77o",
+        "fullname": "حامد الهی فر",
+        "host": "elahifar.portify.ir",
+        "tenentId": {
+            "$oid": "699f02a7e181193deb8500ca"
+        },
+        "avatar": "",
+        "logo": "",
+        "jobTitle": "Developer",
+        "location": "",
+        "exprience": "",
+        "about": "",
+        "status": "",
+        "activeStatus": true,
+        "qoute": "",
+        "skills": [],
+        "createdAt": {
+            "$date": "2026-02-25T14:09:43.587Z"
+        },
+        "updatedAt": {
+            "$date": "2026-02-25T17:39:34.772Z"
+        },
+        "__v": 0
+    }
+]
