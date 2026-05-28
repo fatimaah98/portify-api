@@ -5,8 +5,9 @@ namespace App\Http\Controllers\API\V1\Panel\Service;
 use App\Data\V1\Panel\Service\CreateServiceData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\V1\Panel\Service\CreateServiceRequest;
-use App\Services\Panel\Service\CreateServiceService;
+use App\Services\V1\Panel\Service\CreateServiceService;
 use App\Traits\ApiResponse;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Telescope\AuthorizesRequests;
 
@@ -26,7 +27,7 @@ class CreateServiceController extends Controller
             $dto = CreateServiceData::from($request->validated());
             $result = $service->execute($dto, Auth::user());
             return $this->success($result->id);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return $this->validationError($exception->getMessage());
         }
     }

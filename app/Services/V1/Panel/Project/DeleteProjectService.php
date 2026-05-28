@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Panel\Project;
+namespace App\Services\V1\Panel\Project;
 
 use App\Models\Project;
 

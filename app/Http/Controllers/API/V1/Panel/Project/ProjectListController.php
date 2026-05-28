@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\API\V1\Panel\Project;
 
 use App\Http\Controllers\Controller;
-use App\Services\Panel\Project\ProjectListService;
+use App\Services\V1\Panel\Project\ProjectListService;
 use App\Traits\ApiResponse;
+use Exception;
 use Illuminate\Http\Request;
 
 class ProjectListController extends Controller
@@ -22,7 +23,7 @@ class ProjectListController extends Controller
         try {
             $result = $service->execute();
             return $this->successWithPagination($result);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return $this->validationError($exception->getMessage());
         }
     }

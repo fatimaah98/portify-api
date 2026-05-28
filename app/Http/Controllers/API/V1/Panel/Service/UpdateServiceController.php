@@ -6,8 +6,9 @@ use App\Data\V1\Panel\Service\UpdateServiceData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\V1\Panel\Service\UpdateServiceRequest;
 use App\Models\UserService;
-use App\Services\Panel\Service\UpdateServiceService;
+use App\Services\V1\Panel\Service\UpdateServiceService;
 use App\Traits\ApiResponse;
+use Exception;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class UpdateServiceController extends Controller
@@ -27,7 +28,7 @@ class UpdateServiceController extends Controller
             $dto = UpdateServiceData::from($request->validated());
             $result = $updateServiceService->execute($dto, $service);
             return $this->success($result->id);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return $this->validationError($exception->getMessage());
         }
     }

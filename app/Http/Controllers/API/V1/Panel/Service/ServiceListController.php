@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\API\V1\Panel\Service;
 
 use App\Http\Controllers\Controller;
-use App\Services\Panel\Service\ServiceListService;
+use App\Services\V1\Panel\Service\ServiceListService;
 use App\Traits\ApiResponse;
+use Exception;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
-use phpDocumentor\Reflection\Types\This;
 
 class ServiceListController extends Controller
 {
@@ -24,7 +24,7 @@ class ServiceListController extends Controller
         try {
             $pagination = $service->execute($request->integer("per_page", 10));
             return $this->successWithPagination($pagination);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return $this->validationError($exception->getMessage());
         }
     }

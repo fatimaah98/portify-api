@@ -6,8 +6,9 @@ use App\Data\V1\Panel\Project\UpdateProjectData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\V1\Panel\Project\UpdateProjectRequest;
 use App\Models\Project;
-use App\Services\Panel\Project\UpdateProjectService;
+use App\Services\V1\Panel\Project\UpdateProjectService;
 use App\Traits\ApiResponse;
+use Exception;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 
 class UpdateProjectController extends Controller
@@ -28,7 +29,7 @@ class UpdateProjectController extends Controller
             $dto = UpdateProjectData::from($request->validated());
             $result = $service->execute($dto, $project);
             return $this->success($result);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return $this->validationError($exception->getMessage());
         }
     }

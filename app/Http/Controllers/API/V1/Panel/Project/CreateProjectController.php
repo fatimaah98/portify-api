@@ -6,8 +6,9 @@ use App\Data\V1\Panel\Project\CreateProjectData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\V1\Panel\Project\CreateProjectRequest;
 use App\Models\Project;
-use App\Services\Panel\Project\CreateProjectService;
+use App\Services\V1\Panel\Project\CreateProjectService;
 use App\Traits\ApiResponse;
+use Exception;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 
 class CreateProjectController extends Controller
@@ -27,7 +28,7 @@ class CreateProjectController extends Controller
             $dto = CreateProjectData::from($request->validated());
             $result = $service->execute($dto , $request->user());
             return $this->success($result->id);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return $this->validationError($exception->getMessage());
         }
     }

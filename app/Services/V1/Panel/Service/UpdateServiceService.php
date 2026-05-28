@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Panel\Service;
+namespace App\Services\V1\Panel\Service;
 
 use App\Data\V1\Panel\Service\UpdateServiceData;
 use App\Models\UserService;

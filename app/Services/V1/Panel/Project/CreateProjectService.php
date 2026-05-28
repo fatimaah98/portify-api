@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Panel\Project;
+namespace App\Services\V1\Panel\Project;
 
 use App\Data\V1\General\CreateMediaData;
 use App\Data\V1\Panel\Project\CreateProjectData;
