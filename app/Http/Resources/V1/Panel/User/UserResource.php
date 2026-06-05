@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\V1\Panel\User;
 
+use App\Http\Resources\V1\Panel\Skill\SkillResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -40,7 +41,9 @@ class UserResource extends JsonResource
             "status" => $this->profile->status,
             "quote" => $this->profile->quote,
             "about" => $this->profile->about,
-            "skills" => $this->skills,
+            "skills" => $this->whenLoaded('userSkills', function () {
+                return SkillResource::collection($this->userSkills);
+            }),
         ];
     }
 }

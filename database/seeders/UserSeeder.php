@@ -2,12 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\MediaLibrary;
 use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 
 class UserSeeder extends Seeder
 {
@@ -33,6 +31,11 @@ class UserSeeder extends Seeder
                 "domain" => $datum["host"],
                 "password" => $datum["phone"],
             ]);
+            if (!empty($datum["location"])) {
+                $user->addresses()->create([
+                    "city" => $datum["location"]
+                ]);
+            }
             $user->profile()->update([
                 "job_title" => !empty($datum['jobTitle']) ? $datum['jobTitle'] : null,
                 "experience" => !empty($datum['exprience']) ? $datum['exprience'] : null,

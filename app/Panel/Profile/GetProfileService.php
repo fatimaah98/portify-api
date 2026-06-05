@@ -8,6 +8,6 @@ class GetProfileService
 {
     public function execute(): UserResource
     {
-        return new UserResource(request()->user()->load("profile.logo", "profile.avatar", "skills", "addresses"));
+        return new UserResource(request()->user()->load("profile.logo", "profile.avatar", "userSkills.skill", "addresses"));
     }
 }
