@@ -32,7 +32,7 @@ class UserSeeder extends Seeder
                 "password" => $datum["phone"],
             ]);
             if (!empty($datum["location"])) {
-                $user->addresses()->create([
+                $user->address()->create([
                     "city" => $datum["location"]
                 ]);
             }

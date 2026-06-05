@@ -13,7 +13,9 @@ class UpdateProfileService
 {
     public function execute(UpdateProfileData $dto, User $user): User
     {
-        $update = array_filter($dto->only('first_name', "last_name", "email", "phone", "domain", "password")->toArray(), fn($item) => !($item instanceof Optional));
+        $update = array_filter($dto->only("fullname", "email", "phone", "domain", "password")->toArray(), fn($item) => !($item instanceof Optional));
+        $update["first_name"] = $dto->fullname;
+        unset($update["fullname"]);
         $user->update($update);
         $update = array_filter($dto->only("job_title", "experience", "quote", 'about')->toArray(), fn($item) => !($item instanceof Optional));
         $profile = $user->profile;
@@ -44,13 +46,21 @@ class UpdateProfileService
             $update["logo_id"] = (new CreateMediaService())->execute($dto)->id;
         }
         $profile->update($update);
+        if ($dto->location && !($dto->location instanceof Optional)) {
+            if ($user->address) $user->address->update([
+                "city" => $dto->location,
+            ]);
+            $user->address()->create([
+                "city" => $dto->location,
+            ]);
+        }
         if ($dto->skills && !($dto->skills instanceof Optional)) {
             $user->skills()->detach();
             foreach ($dto->skills as $skill) {
                 $id = Skill::firstOrCreate([
-                    "title" => $skill->label,
+                    "title" => $skill->title,
                 ]);
-                $user->skills()->attach($id);
+                $user->skills()->attach($id, ['percent' => $skill->percent]);
             }
         }
         return $user->refresh();

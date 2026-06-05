@@ -28,15 +28,15 @@ class UpdateProfileRequest extends FormRequest
             "logo" => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:10240'],
             "job_title" => ['nullable', 'string'],
             "experience" => ['nullable', 'string'],
+            "location" => ["nullable", "string"],
             "quote" => ['nullable', 'string'],
             "about" => ['nullable', 'string'],
-            "first_name" => ['nullable', 'string'],
-            "last_name" => ['nullable', 'string'],
+            "fullname" => ['nullable', 'string'],
             "email" => ['nullable', 'string', 'email'],
             "password" => ['nullable', 'string', 'min:8'],
             "skills" => ['nullable', 'array'],
-            "skills.*.label" => ['nullable', 'string'],
-            "skills.*.value" => ['nullable', 'string'],
+            "skills.*.title" => ['nullable', 'string'],
+            "skills.*.percent" => ['nullable', 'integer', "min:0", "max:100"],
         ];
     }
 }

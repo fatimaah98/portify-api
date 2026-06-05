@@ -7,8 +7,8 @@ use Spatie\LaravelData\Data;
 class SkillData extends Data
 {
     public function __construct(
-        public string $label,
-        public string $value,
+        public string $title,
+        public int    $percent,
     )
     {
     }
