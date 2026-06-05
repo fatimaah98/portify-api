@@ -1,5 +1,6 @@
 <?php
 
+use App\Enum\UserStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -20,6 +21,7 @@ return new class extends Migration {
             $table->string("experience")->nullable();
             $table->string("quote")->nullable();
             $table->text("about")->nullable();
+            $table->tinyInteger("status")->default(UserStatusEnum::UNKNOWN->value);
             $table->timestamps();
         });
     }

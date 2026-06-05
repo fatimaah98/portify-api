@@ -5,12 +5,12 @@ namespace App\Http\Controllers\API\V1\Panel\Profile;
 use App\Http\Controllers\Controller;
 use App\Panel\Profile\GetProfileService;
 use App\Traits\ApiResponse;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Exception;
 use Illuminate\Http\Request;
 
 class GetProfileController extends Controller
 {
-    use ApiResponse, AuthorizesRequests;
+    use ApiResponse;
 
     /**
      * Handle the incoming request.
@@ -23,7 +23,7 @@ class GetProfileController extends Controller
         try {
             $result = $service->execute();
             return $this->success($result);
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return $this->validationError($exception->getMessage());
         }
     }

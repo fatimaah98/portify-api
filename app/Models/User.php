@@ -52,6 +52,11 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(Address::class, 'user_id');
+    }
+
     public function userSkills(): HasMany
     {
         return $this->hasMany(UserSkill::class, 'user_id');

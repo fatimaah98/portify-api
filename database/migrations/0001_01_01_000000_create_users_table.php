@@ -21,6 +21,7 @@ return new class extends Migration {
             $table->timestamp('phone_verified_at')->nullable();
             $table->string("domain")->nullable()->unique();
             $table->string('password');
+            $table->tinyInteger("status")->default(0);
             $table->rememberToken();
             $table->timestamps();
         });

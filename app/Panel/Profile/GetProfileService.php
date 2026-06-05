@@ -2,10 +2,12 @@
 
 namespace App\Panel\Profile;
 
+use App\Http\Resources\V1\Panel\User\UserResource;
+
 class GetProfileService
 {
-    public function execute()
+    public function execute(): UserResource
     {
-        return request()->user()->load("profile.logo", "profile.avatar");
+        return new UserResource(request()->user()->load("profile.logo", "profile.avatar", "skills", "addresses"));
     }
 }
