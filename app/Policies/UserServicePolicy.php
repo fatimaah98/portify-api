@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\User;
 use App\Models\UserService;
-use Illuminate\Auth\Access\Response;
 
 class UserServicePolicy
 {
@@ -29,7 +28,7 @@ class UserServicePolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -37,7 +36,7 @@ class UserServicePolicy
      */
     public function update(User $user, UserService $userService): bool
     {
-        return false;
+        return $userService->user()->is($user);
     }
 
     /**

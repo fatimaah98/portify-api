@@ -10,6 +10,7 @@ use App\Services\V1\Panel\Service\UpdateServiceService;
 use App\Traits\ApiResponse;
 use Exception;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Routing\Attributes\Controllers\Authorize;
 
 class UpdateServiceController extends Controller
 {
@@ -18,6 +19,7 @@ class UpdateServiceController extends Controller
     /**
      * Handle the incoming request.
      */
+    #[Authorize("update", "service")]
     public function __invoke(
         UpdateServiceRequest $request,
         UpdateServiceService $updateServiceService,
