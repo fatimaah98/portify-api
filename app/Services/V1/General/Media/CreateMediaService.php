@@ -6,9 +6,9 @@ use App\Data\V1\General\CreateMediaData;
 use App\Jobs\ProcessImageJob;
 use App\Models\MediaLibrary;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Optional;
 use Morilog\Jalali\Jalalian;
 use Ramsey\Uuid\Uuid;
+use Spatie\LaravelData\Optional;
 
 class CreateMediaService
 {

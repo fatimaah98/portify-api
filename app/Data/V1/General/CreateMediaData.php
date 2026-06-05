@@ -12,7 +12,7 @@ class CreateMediaData extends Data
         public UploadedFile    $file,
         public string|Optional $title,
         public string|Optional $alt,
-        public string|OPtional $user_id,
+        public string|Optional $user_id,
         public string|Optional $ip,
     )
     {
