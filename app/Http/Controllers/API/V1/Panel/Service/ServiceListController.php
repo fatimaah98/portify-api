@@ -22,7 +22,7 @@ class ServiceListController extends Controller
     )
     {
         try {
-            $pagination = $service->execute($request->integer("per_page", 10));
+            $pagination = $service->execute($request->user(), $request->integer("per_page", 10));
             return $this->successWithPagination($pagination);
         } catch (Exception $exception) {
             return $this->validationError($exception->getMessage());

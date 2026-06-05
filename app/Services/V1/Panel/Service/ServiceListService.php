@@ -2,7 +2,7 @@
 
 namespace App\Services\V1\Panel\Service;
 
-use App\Models\UserService;
+use App\Models\User;
 use Spatie\QueryBuilder\QueryBuilder;
 
 class ServiceListService
@@ -10,9 +10,9 @@ class ServiceListService
     /**
      * Create a new class instance.
      */
-    public function execute(int $perPage = 10)
+    public function execute(User $user, int $perPage = 10)
     {
-        $query = UserService::query();
+        $query = $user->services();
         return QueryBuilder::for($query)
             ->defaultSort("-created_at")
             ->paginate($perPage);

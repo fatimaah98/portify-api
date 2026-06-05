@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Observers\MediaLibraryObserver;
 use App\Observers\ProjectObserver;
 use App\Observers\UserObserver;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Sanctum\Sanctum;
@@ -29,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::define('viewApiDocs', function ($user = null) {
+            return true;
+        });
         User::observe(UserObserver::class);
         MediaLibrary::observe(MediaLibraryObserver::class);
         Project::observe(ProjectObserver::class);

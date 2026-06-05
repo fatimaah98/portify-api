@@ -1,11 +1,7 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\TestController;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
 
 /**
  * v1 Routes
@@ -29,5 +25,5 @@ Route::group([
         Route::group([], base_path("routes/api/panel-project.php"));
     });
 
-    Route::any('test', \App\Http\Controllers\TestController::class)->name('test');
+    Route::any('test', TestController::class)->name('test');
 });
