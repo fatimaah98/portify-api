@@ -22,7 +22,7 @@ class CreateMediaService
         $targetPath = "$folderPath/$fileName";
         $fileStream = fopen($file->getRealPath(), 'r');
         try {
-            Storage::disk('s3')->put($targetPath, $fileStream);
+            Storage::disk('public')->put($targetPath, $fileStream);
         } finally {
             if (is_resource($fileStream)) {
                 fclose($fileStream);

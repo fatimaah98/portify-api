@@ -29,6 +29,9 @@ class UpdateProjectRequest extends FormRequest
             "description" => ["sometimes", 'nullable', 'string'],
             "tags" => ["sometimes", 'nullable', 'array'],
             "image" => ["sometimes", 'nullable', 'image', 'mimes:jpeg,jpg,png', 'max:10240'],
+            "links" => ["nullable", "array"],
+            "links.*.label" => ["required", 'string'],
+            "links.*.link" => ['required', 'string', "active_url"],
         ];
     }
 }

@@ -7,6 +7,7 @@ use App\Data\V1\Panel\Project\CreateProjectData;
 use App\Models\Project;
 use App\Models\User;
 use App\Services\V1\General\Media\CreateMediaService;
+use Spatie\LaravelData\Optional;
 
 class CreateProjectService
 {
@@ -15,8 +16,8 @@ class CreateProjectService
      */
     public function execute(CreateProjectData $data, User $user): Project
     {
-        $create = $data->except("image");
-        if ($data->image) {
+        $create = $data->except("image")->toArray();
+        if ($data->image && !$data->image instanceof Optional) {
             $dto = CreateMediaData::from([
                 "title" => $data->title,
                 "ip" => request()->getClientIp(),
@@ -26,6 +27,15 @@ class CreateProjectService
             ]);
             $create['image_id'] = (new CreateMediaService())->execute($dto)->id;
         }
-        return $user->projects()->create($create);
+        $project = $user->projects()->create($create);
+        if ($data->links && !$data->links instanceof Optional) {
+            foreach ($data->links as $link) {
+                $project->links()->create([
+                    "label" => $link->label,
+                    "link" => $link->link,
+                ]);
+            }
+        }
+        return $project;
     }
 }

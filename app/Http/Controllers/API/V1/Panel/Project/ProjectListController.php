@@ -21,7 +21,7 @@ class ProjectListController extends Controller
     )
     {
         try {
-            $result = $service->execute();
+            $result = $service->execute($request->user(), $request->integer("per_page", 10));
             return $this->successWithPagination($result);
         } catch (Exception $exception) {
             return $this->validationError($exception->getMessage());

@@ -45,6 +45,7 @@ class User extends Authenticatable
         return $this->hasMany(UserService::class, 'user_id');
     }
 
+
     public function skills(): BelongsToMany
     {
         return $this->belongsToMany(Skill::class, 'user_skills', 'user_id', 'skill_id')
@@ -65,5 +66,10 @@ class User extends Authenticatable
     public function projects(): HasMany
     {
         return $this->hasMany(Project::class, 'user_id');
+    }
+
+    public function contacts(): HasMany
+    {
+        return $this->hasMany(Contact::class, 'user_id');
     }
 }

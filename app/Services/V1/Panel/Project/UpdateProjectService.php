@@ -15,7 +15,7 @@ class UpdateProjectService
      */
     public function execute(UpdateProjectData $data, Project $project): Project
     {
-        $update = array_filter($data->except("image")->toArray(), fn($item) => !($item instanceof Optional));
+        $update = array_filter($data->except("image", "links")->toArray(), fn($item) => !($item instanceof Optional));
         if ($data->image && !$data->image instanceof Optional) {
             if ($project->media) {
                 $project->media()->delete();
@@ -28,6 +28,12 @@ class UpdateProjectService
                 "ip" => request()->getClientIp(),
             ]);
             $update['media_id'] = (new CreateMediaService())->execute($dto);
+        }
+        if ($data->links && !$data->links instanceof Optional) {
+            $project->links()->delete();
+            foreach ($data->links as $link) {
+                $project->links()->create($link->toArray());
+            }
         }
         $project->update($update);
         return $project->fresh();

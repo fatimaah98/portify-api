@@ -27,8 +27,11 @@ class CreateProjectRequest extends FormRequest
             "title" => ['required', 'string'],
             "summary" => ['required', 'string'],
             "description" => ['required', 'string'],
-            "tags" => ['required', 'array'],
-            "image" => ['required', 'image', 'mimes:jpeg,jpg,png', 'max:10240'],
+            "image" => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:10240'],
+            "tags" => ['nullable', 'array'],
+            "links" => ["nullable", "array"],
+            "links.*.label" => ["required", 'string'],
+            "links.*.link" => ['required', 'string', "active_url"],
         ];
     }
 }

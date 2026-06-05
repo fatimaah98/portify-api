@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
 
@@ -24,12 +23,22 @@ class ProjectSeeder extends Seeder
         foreach ($data as $datum) {
             $user = User::firstWhere("phone", $datum['phone']);
             if ($user) {
-                $user->projects()->create([
+                $project = $user->projects()->create([
                     "title" => $datum['title'],
                     "summary" => $datum['summary'],
                     "description" => $datum['description'],
                     "tags" => $datum['tags'],
                 ]);
+                if (!empty($datum['links']) && count($datum['links'])) {
+                    foreach ($datum['links'] as $link) {
+                        if (!empty($link['link'])) {
+                            $project->links()->create([
+                                "label" => $link['label'],
+                                "link" => $link['link'],
+                            ]);
+                        }
+                    }
+                }
             }
         }
     }

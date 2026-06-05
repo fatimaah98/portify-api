@@ -13,7 +13,8 @@ return new class extends Migration {
         Schema::create('contacts', function (Blueprint $table) {
             $table->engine("InnoDB");
             $table->uuid("id")->primary();
-            $table->string("platform");
+            $table->foreignUuid("user_id")->constrained("users")->cascadeOnDelete();
+            $table->tinyInteger("platform");
             $table->string("key");
             $table->text("value");
             $table->timestamps();

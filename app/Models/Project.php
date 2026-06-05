@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasVersion4Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(["user_id", "title", "summary", "description", "tags", "media_id"])]
 class Project extends Model
@@ -24,5 +25,10 @@ class Project extends Model
     public function media(): BelongsTo
     {
         return $this->belongsTo(MediaLibrary::class);
+    }
+
+    public function links(): HasMany
+    {
+        return $this->hasMany(ProjectLink::class, 'project_id');
     }
 }
