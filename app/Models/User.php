@@ -52,9 +52,9 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
-    public function addresses(): HasMany
+    public function address(): HasOne
     {
-        return $this->hasMany(Address::class, 'user_id');
+        return $this->hasOne(Address::class, 'user_id');
     }
 
     public function userSkills(): HasMany
