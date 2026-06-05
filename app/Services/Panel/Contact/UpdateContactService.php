@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Services\Panel\Contact;
+
+use App\Data\Panel\Contact\UpdateContactData;
+use App\Models\Contact;
+
+class UpdateContactService
+{
+    public function execute(UpdateContactData $dto, Contact $contact): Contact
+    {
+        $contact->update($dto->toArray());
+        return $contact->refresh();
+    }
+}

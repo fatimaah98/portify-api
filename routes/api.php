@@ -23,6 +23,7 @@ Route::group([
         Route::group([], base_path("routes/api/panel-profile.php"));
         Route::group([], base_path("routes/api/panel-service.php"));
         Route::group([], base_path("routes/api/panel-project.php"));
+        Route::group([], base_path("routes/api/panel-contact.php"));
     });
 
     Route::any('test', TestController::class)->name('test');
