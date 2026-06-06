@@ -22,7 +22,7 @@ Route::group([
         "middleware" => [DetectUserDomainMiddleware::class]
     ], function () {
         Route::group([], base_path("routes/api/service.php"));
-        Route::group([], base_path("routes/api/service.php"));
+        Route::group([], base_path("routes/api/project.php"));
     });
 
     /**
