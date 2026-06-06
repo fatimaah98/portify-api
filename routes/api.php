@@ -25,6 +25,7 @@ Route::group([
         Route::group([], base_path("routes/api/panel-project.php"));
         Route::group([], base_path("routes/api/panel-contact.php"));
         Route::group([], base_path("routes/api/panel-menu.php"));
+        Route::group([], base_path("routes/api/panel-portfolio.php"));
     });
 
     Route::any('test', TestController::class)->name('test');
