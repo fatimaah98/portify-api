@@ -12,6 +12,24 @@ class UserObserver
     public function created(User $user): void
     {
         $user->profile()->create();
+        $menu = $user->menus()->create([
+            "name" => "main menu"
+        ]);
+        $menuItems = [
+            "home",
+            "services",
+            "projects",
+            "contact"
+        ];
+        foreach ($menuItems as $menuItem) {
+            $menu->items()->create([
+                "parent_id" => null,
+                "name" => $menuItem,
+                "link" => "/$menuItems",
+                "target_type" => "self",
+                "active" => true
+            ]);
+        }
     }
 
     /**

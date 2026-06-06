@@ -72,4 +72,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Contact::class, 'user_id');
     }
+
+    public function menus(): HasMany
+    {
+        return $this->hasMany(Menu::class, 'user_id');
+    }
 }
