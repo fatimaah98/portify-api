@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Panel\Contact;
+namespace App\Services\V1\Panel\Contact;
 
 use App\Models\Contact;
 

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\API\V1\Panel\Contact;
 
-use App\Data\Panel\Contact\UpdateContactData;
+use App\Data\V1\Panel\Contact\UpdateContactData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\V1\Panel\Contact\UpdateContactRequest;
 use App\Models\Contact;
-use App\Services\Panel\Contact\UpdateContactService;
+use App\Services\V1\Panel\Contact\UpdateContactService;
 use App\Traits\ApiResponse;
 use Exception;
 use Illuminate\Routing\Attributes\Controllers\Authorize;

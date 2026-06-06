@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\API\V1\Panel\Profile;
 
 use App\Http\Controllers\Controller;
-use App\Panel\Profile\GetProfileService;
+use App\Services\V1\Panel\Profile\GetProfileService;
 use App\Traits\ApiResponse;
 use Exception;
 use Illuminate\Http\Request;

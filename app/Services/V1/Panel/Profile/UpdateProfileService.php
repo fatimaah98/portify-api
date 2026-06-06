@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Panel\Profile;
+namespace App\Services\V1\Panel\Profile;
 
 use App\Data\V1\General\CreateMediaData;
 use App\Data\V1\Panel\Profile\UpdateProfileData;

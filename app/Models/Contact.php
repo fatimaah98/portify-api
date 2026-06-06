@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\ContactPlatformEnum;
+use App\Enum\ContactPlatformEnum;
 use App\Policies\ContactPolicy;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UsePolicy;

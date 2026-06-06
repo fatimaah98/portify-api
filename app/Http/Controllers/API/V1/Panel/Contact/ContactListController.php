@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\API\V1\Panel\Contact;
 
 use App\Http\Controllers\Controller;
-use App\Services\Panel\Contact\ContactListService;
+use App\Services\V1\Panel\Contact\ContactListService;
 use App\Traits\ApiResponse;
 use Exception;
 use Illuminate\Http\Request;

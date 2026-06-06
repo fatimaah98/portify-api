@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Data\Panel\Contact;
+namespace App\Data\V1\Panel\Contact;
 
-use App\ContactPlatformEnum;
+use App\Enum\ContactPlatformEnum;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Optional;
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Services\Panel\Contact;
+namespace App\Services\V1\Panel\Contact;
 
-use App\Data\Panel\Contact\UpdateContactData;
+use App\Data\V1\Panel\Contact\UpdateContactData;
 use App\Models\Contact;
 
 class UpdateContactService

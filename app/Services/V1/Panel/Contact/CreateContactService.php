@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Services\Panel\Contact;
+namespace App\Services\V1\Panel\Contact;
 
-use App\Data\Panel\Contact\CreateContactData;
+use App\Data\V1\Panel\Contact\CreateContactData;
 use App\Models\Contact;
 use App\Models\User;
 

@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\API\V1\Panel\Contact;
 
-use App\Data\Panel\Contact\CreateContactData;
+use App\Data\V1\Panel\Contact\CreateContactData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\V1\Panel\Contact\CreateContactRequest;
-use App\Services\Panel\Contact\CreateContactService;
+use App\Services\V1\Panel\Contact\CreateContactService;
 use App\Traits\ApiResponse;
 use Exception;
 

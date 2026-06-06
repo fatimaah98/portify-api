@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Panel\Profile;
+namespace App\Services\V1\Panel\Profile;
 
 use App\Http\Resources\V1\Panel\User\UserResource;
 

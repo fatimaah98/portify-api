@@ -4,7 +4,7 @@ namespace App\Http\Controllers\API\V1\Panel\Contact;
 
 use App\Http\Controllers\Controller;
 use App\Models\Contact;
-use App\Services\Panel\Contact\DeleteContactService;
+use App\Services\V1\Panel\Contact\DeleteContactService;
 use App\Traits\ApiResponse;
 use Exception;
 use Illuminate\Routing\Attributes\Controllers\Authorize;

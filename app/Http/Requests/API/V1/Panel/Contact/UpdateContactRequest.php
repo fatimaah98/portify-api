@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\API\V1\Panel\Contact;
 
-use App\ContactPlatformEnum;
+use App\Enum\ContactPlatformEnum;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;

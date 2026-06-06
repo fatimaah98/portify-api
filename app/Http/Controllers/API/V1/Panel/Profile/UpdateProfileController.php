@@ -5,7 +5,7 @@ namespace App\Http\Controllers\API\V1\Panel\Profile;
 use App\Data\V1\Panel\Profile\UpdateProfileData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\V1\Panel\Profile\UpdateProfileRequest;
-use App\Panel\Profile\UpdateProfileService;
+use App\Services\V1\Panel\Profile\UpdateProfileService;
 use App\Traits\ApiResponse;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
