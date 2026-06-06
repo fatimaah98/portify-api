@@ -7,13 +7,19 @@ use App\Data\V1\Panel\Profile\UpdateProfileData;
 use App\Models\Skill;
 use App\Models\User;
 use App\Services\V1\General\Media\CreateMediaService;
+use Illuminate\Support\Facades\Hash;
 use Spatie\LaravelData\Optional;
 
 class UpdateProfileService
 {
     public function execute(UpdateProfileData $dto, User $user): User
     {
-        $update = array_filter($dto->only("fullname", "email", "phone", "domain", "password")->toArray(), fn($item) => !($item instanceof Optional));
+        $update = array_filter($dto->only("fullname", "email", "phone", "domain")->toArray(), fn($item) => !($item instanceof Optional));
+        if ($dto->password && !$dto->password instanceof Optional) {
+            if (Hash::check($dto->current_password, $user->password)) {
+                $update['password'] = Hash::make($dto->password);
+            }
+        }
         if ($dto->fullname && !$dto->fullname instanceof Optional) {
             $update["first_name"] = $dto->fullname;
         }

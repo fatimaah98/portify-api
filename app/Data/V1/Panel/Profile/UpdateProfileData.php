@@ -17,6 +17,7 @@ class UpdateProfileData extends Data
         public string|Optional $location,
         public string|Optional       $domain,
         public string|Optional       $password,
+        public string|Optional $current_password,
         public UploadedFile|Optional $avatar,
         public UploadedFile|Optional $logo,
         public string|Optional       $job_title,
