@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\TestController;
+use App\Http\Middleware\DetectUserDomainMiddleware;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -11,6 +12,17 @@ Route::group([
     "as" => "v1."
 ], function () {
     Route::group([], base_path("routes/api/auth.php"));
+
+    /**
+     * general Routes
+     */
+    Route::group([
+        "prefix" => "general",
+        "as" => "general.",
+        "middleware" => [DetectUserDomainMiddleware::class]
+    ], function () {
+        Route::group([], base_path("routes/api/service.php"));
+    });
 
     /**
      * panel Routes
