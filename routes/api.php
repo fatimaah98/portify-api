@@ -24,6 +24,7 @@ Route::group([
         Route::group([], base_path("routes/api/service.php"));
         Route::group([], base_path("routes/api/project.php"));
         Route::group([], base_path("routes/api/contact.php"));
+        Route::group([], base_path("routes/api/portfolio.php"));
     });
 
     /**
