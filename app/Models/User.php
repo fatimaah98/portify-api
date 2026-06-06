@@ -77,4 +77,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Menu::class, 'user_id');
     }
+
+    public function portfolio(): HasOne
+    {
+        return $this->hasOne(Portfolio::class, 'user_id');
+    }
 }

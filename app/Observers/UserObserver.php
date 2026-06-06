@@ -2,6 +2,7 @@
 
 namespace App\Observers;
 
+use App\Enum\MenuItemTargetTypeEnum;
 use App\Models\User;
 
 class UserObserver
@@ -25,11 +26,12 @@ class UserObserver
             $menu->items()->create([
                 "parent_id" => null,
                 "name" => $menuItem,
-                "link" => "/$menuItems",
-                "target_type" => "self",
+                "link" => "/$menuItem",
+                "target_type" => MenuItemTargetTypeEnum::SELF,
                 "active" => true
             ]);
         }
+        $user->portfolio()->create();
     }
 
     /**

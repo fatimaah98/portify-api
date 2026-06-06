@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enum\MenuItemTargetTypeEnum;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasVersion4Uuids;
 use Illuminate\Database\Eloquent\Model;
@@ -14,6 +15,7 @@ class MenuItem extends Model
 
     protected $casts = [
         "active" => "boolean",
+        "target_type" => MenuItemTargetTypeEnum::class,
     ];
 
     public function menu(): BelongsTo
