@@ -4,8 +4,8 @@ namespace App\Http\Controllers\API\V1\Panel\Menu;
 
 use App\Http\Controllers\Controller;
 use App\Models\MenuItem;
+use App\Services\V1\Panel\Menu\ChangeMenuStatusService;
 use App\Traits\ApiResponse;
-use App\V1\Panel\Menu\ChangeMenuStatusService;
 use Exception;
 use Illuminate\Http\Request;
 

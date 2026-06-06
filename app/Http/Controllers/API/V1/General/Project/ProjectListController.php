@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\API\V1\General\Project;
 
 use App\Http\Controllers\Controller;
+use App\Services\V1\General\Project\ProjectListService;
 use App\Traits\ApiResponse;
-use App\V1\General\Project\ProjectListService;
 use Exception;
 use Illuminate\Http\Request;
 

@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\API\V1\Panel\Menu;
 
 use App\Http\Controllers\Controller;
+use App\Services\V1\Panel\Menu\GetMenuService;
 use App\Traits\ApiResponse;
-use App\V1\Panel\Menu\GetMenuService;
 use Exception;
 use Illuminate\Http\Request;
 

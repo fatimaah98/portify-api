@@ -1,6 +1,6 @@
 <?php
 
-namespace App\V1\Panel\Menu;
+namespace App\Services\V1\Panel\Menu;
 
 use App\Models\User;
 

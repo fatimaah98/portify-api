@@ -1,6 +1,6 @@
 <?php
 
-namespace App\V1\General\Project;
+namespace App\Services\V1\General\Project;
 
 use App\Models\User;
 

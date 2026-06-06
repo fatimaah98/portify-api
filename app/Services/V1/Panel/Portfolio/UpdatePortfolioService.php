@@ -1,6 +1,6 @@
 <?php
 
-namespace App\V1\Panel\Portfolio;
+namespace App\Services\V1\Panel\Portfolio;
 
 use App\Data\V1\General\CreateMediaData;
 use App\Data\V1\Panel\Portfolio\UpdatePortfolioData;

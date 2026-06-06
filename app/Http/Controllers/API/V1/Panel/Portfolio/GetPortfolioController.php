@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\API\V1\Panel\Portfolio;
 
 use App\Http\Controllers\Controller;
+use App\Services\V1\Panel\Portfolio\GetPortfolioService;
 use App\Traits\ApiResponse;
-use App\V1\Panel\Portfolio\GetPortfolioService;
 use Exception;
 use Illuminate\Http\Request;
 

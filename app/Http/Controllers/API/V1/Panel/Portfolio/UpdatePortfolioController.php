@@ -5,8 +5,8 @@ namespace App\Http\Controllers\API\V1\Panel\Portfolio;
 use App\Data\V1\Panel\Portfolio\UpdatePortfolioData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\API\V1\Panel\Portfolio\UpdatePortfolioRequest;
+use App\Services\V1\Panel\Portfolio\UpdatePortfolioService;
 use App\Traits\ApiResponse;
-use App\V1\Panel\Portfolio\UpdatePortfolioService;
 use Exception;
 
 class UpdatePortfolioController extends Controller

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\V1\General\UserService;
+namespace App\Services\V1\General\UserService;
 
 use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;

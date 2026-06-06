@@ -1,6 +1,6 @@
 <?php
 
-namespace App\V1\Panel\Portfolio;
+namespace App\Services\V1\Panel\Portfolio;
 
 use App\Models\User;
 

@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\API\V1\General\UserService;
 
 use App\Http\Controllers\Controller;
+use App\Services\V1\General\UserService\GetUserServiceService;
 use App\Traits\ApiResponse;
-use App\V1\General\UserService\GetUserServiceService;
 use Exception;
 use Illuminate\Http\Request;
 
