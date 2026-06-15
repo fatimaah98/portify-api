@@ -1,0 +1,78 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: laravel-app
+        restart: unless-stopped
+        working_dir: /var/www
+        volumes:
+            - ./:/var/www
+            - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
+        networks:
+            - laravel-net
+
+    nginx:
+        image: nginx:alpine
+        container_name: laravel-nginx
+        restart: unless-stopped
+        ports:
+            - 3000:80
+        volumes:
+            - ./:/var/www
+            - ./docker/nginx:/etc/nginx/conf.d
+        depends_on:
+            - app
+        networks:
+            - laravel-net
+    mariadb:
+        image: mariadb:10.11
+        container_name: laravel-db
+        restart: unless-stopped
+        ports:
+            - 3306:3306
+        environment:
+            MARIADB_ROOT_PASSWORD: ${DB_PASSWORD}
+            MARIADB_DATABASE: ${DB_DATABASE}
+            MARIADB_USER: ${DB_USERNAME}
+            MARIADB_PASSWORD: ${DB_PASSWORD}
+        volumes:
+            - mariadb_data:/var/lib/mysql
+        networks:
+            - laravel-net
+    queue-worker:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: laravel-queue
+        restart: unless-stopped
+        user: root
+        volumes:
+            - ./:/var/www
+            - ./docker/supervisor/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf
+        command: [ "/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf" ]
+        depends_on:
+            - mariadb
+        networks:
+            - laravel-net
+    scheduler:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+        container_name: laravel-scheduler
+        restart: unless-stopped
+        user: root
+        volumes:
+            - ./:/var/www
+        command: [ "sh", "-c", "while true; do php /var/www/artisan schedule:run --no-interaction & sleep 60; done" ]
+        depends_on:
+            - mariadb
+        networks:
+            - laravel-net
+networks:
+    laravel-net:
+        driver: bridge
+
+volumes:
+    mariadb_data:
+        driver: local
