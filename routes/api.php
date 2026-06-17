@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\TestController;
+use App\Http\Middleware\CheckPackageExpiresMiddleware;
 use App\Http\Middleware\DetectUserDomainMiddleware;
 use Illuminate\Support\Facades\Route;
 
@@ -19,7 +20,10 @@ Route::group([
     Route::group([
         "prefix" => "general",
         "as" => "general.",
-        "middleware" => [DetectUserDomainMiddleware::class]
+        "middleware" => [
+            DetectUserDomainMiddleware::class,
+            CheckPackageExpiresMiddleware::class,
+        ]
     ], function () {
         Route::group([], base_path("routes/api/service.php"));
         Route::group([], base_path("routes/api/project.php"));
