@@ -7,8 +7,8 @@ use App\Models\User;
 
 class GetPortfolioService
 {
-    public function execute(User $user)
+    public function execute(User $user): PortfolioResource
     {
-        return new PortfolioResource($user);
+        return new PortfolioResource($user->load("userSkills"));
     }
 }
