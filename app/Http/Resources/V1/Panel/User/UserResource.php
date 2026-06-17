@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\V1\Panel\User;
 
+use App\Http\Resources\V1\Panel\ActivePackage\ActivePackageResource;
 use App\Http\Resources\V1\Panel\Skill\SkillResource;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -45,6 +46,7 @@ class UserResource extends JsonResource
             "skills" => $this->whenLoaded('userSkills', function () {
                 return SkillResource::collection($this->userSkills);
             }),
+            "active_package" => $this->whenLoaded("activePackage", new ActivePackageResource($this->activePackage)),
         ];
     }
 }

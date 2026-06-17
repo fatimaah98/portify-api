@@ -18,7 +18,9 @@ class DatabaseSeeder extends Seeder
             ServiceSeeder::class,
             ProjectSeeder::class,
             ContactSeeder::class,
-            PortfolioSeeder::class
+            PortfolioSeeder::class,
+            PackageSeeder::class,
+            UserPackageSeeder::class,
         ]);
     }
 }

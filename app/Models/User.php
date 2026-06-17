@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enum\RoleEnum;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -15,7 +16,18 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(["first_name", "last_name", "email", "phone", "email_verified_at", "phone_verified_at", "domain", "password", "remember_token"])]
+#[Fillable([
+    "first_name",
+    "last_name",
+    "email",
+    "phone",
+    "email_verified_at",
+    "phone_verified_at",
+    "domain",
+    "password",
+    "status",
+    "role",
+])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -32,6 +44,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            "role" => RoleEnum::class
         ];
     }
 
@@ -81,5 +94,10 @@ class User extends Authenticatable
     public function portfolio(): HasOne
     {
         return $this->hasOne(Portfolio::class, 'user_id');
+    }
+
+    public function activePackage(): HasOne
+    {
+        return $this->hasOne(UserPackage::class, 'user_id');
     }
 }
