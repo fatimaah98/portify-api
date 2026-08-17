@@ -8,6 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     cron \
     curl \
     git \
+    gosu \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
     libonig-dev \
@@ -55,8 +56,6 @@ RUN composer dump-autoload --optimize --no-interaction \
     && mkdir -p storage/app/public storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chown -R deploy:www-data storage bootstrap/cache \
     && chmod -R ug+rw storage bootstrap/cache
-
-USER deploy
 
 EXPOSE 9000
 
