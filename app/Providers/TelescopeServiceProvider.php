@@ -57,12 +57,16 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
                 return true;
             }
 
+            $clientIp = request()->headers->get('x-forwarded-for')
+                ? trim(explode(',', request()->headers->get('x-forwarded-for'))[0])
+                : request()->ip();
+
             $allowedIps = array_filter(array_map(
                 'trim',
                 explode(',', (string) env('TELESCOPE_ALLOWED_IPS', ''))
             ));
 
-            return in_array(request()->ip(), $allowedIps, true);
+            return in_array($clientIp, $allowedIps, true);
         });
     }
 }
