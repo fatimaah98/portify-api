@@ -1,0 +1,90 @@
+services:
+    app:
+        image: ${APP_IMAGE:-portify-api:latest}
+        build:
+            context: .
+            dockerfile: Dockerfile
+        restart: unless-stopped
+        env_file:
+            - .env
+        depends_on:
+            mariadb:
+                condition: service_healthy
+        volumes:
+            - portify_storage:/var/www/storage
+            - portify_cache:/var/www/bootstrap/cache
+        networks:
+            - portify
+
+    nginx:
+        build:
+            context: .
+            dockerfile: docker/nginx/Dockerfile
+        restart: unless-stopped
+        ports:
+            - "${APP_HTTP_PORT:-80}:80"
+        volumes:
+            - portify_storage:/var/www/storage:ro
+        depends_on:
+            - app
+        networks:
+            - portify
+
+    mariadb:
+        image: mariadb:10.11
+        restart: unless-stopped
+        environment:
+            MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+            MARIADB_DATABASE: ${DB_DATABASE}
+            MARIADB_USER: ${DB_USERNAME}
+            MARIADB_PASSWORD: ${DB_PASSWORD}
+        volumes:
+            - mariadb_data:/var/lib/mysql
+        healthcheck:
+            test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$${MARIADB_ROOT_PASSWORD} --silent"]
+            interval: 10s
+            timeout: 5s
+            retries: 10
+        networks:
+            - portify
+
+    queue:
+        image: ${APP_IMAGE:-portify-api:latest}
+        restart: unless-stopped
+        user: root
+        env_file:
+            - .env
+        command: ["/usr/bin/supervisord", "-c", "/var/www/docker/supervisor/supervisord.conf"]
+        depends_on:
+            mariadb:
+                condition: service_healthy
+        volumes:
+            - portify_storage:/var/www/storage
+            - portify_cache:/var/www/bootstrap/cache
+        networks:
+            - portify
+
+    scheduler:
+        image: ${APP_IMAGE:-portify-api:latest}
+        restart: unless-stopped
+        user: root
+        env_file:
+            - .env
+        command: ["sh", "-c", "cp /var/www/docker/cron/laravel /etc/cron.d/laravel && chmod 0644 /etc/cron.d/laravel && cron -f"]
+        depends_on:
+            mariadb:
+                condition: service_healthy
+        volumes:
+            - portify_storage:/var/www/storage
+            - portify_cache:/var/www/bootstrap/cache
+        networks:
+            - portify
+
+networks:
+    portify:
+        driver: bridge
+
+volumes:
+    mariadb_data:
+    portify_storage:
+    portify_cache:
