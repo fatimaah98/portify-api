@@ -28,7 +28,9 @@ jobs:
             cd "${{ secrets.DEPLOY_PATH }}"
             git pull --ff-only
             docker compose -f docker-compose.prod.yml up -d --build --remove-orphans
-            docker compose -f docker-compose.prod.yml exec -T app php artisan optimize:clear
-            docker compose -f docker-compose.prod.yml exec -T app php artisan migrate --force
-            docker compose -f docker-compose.prod.yml exec -T app php artisan optimize
-            docker compose -f docker-compose.prod.yml exec -T app php artisan queue:restart
+            docker compose -f docker-compose.prod.yml exec -T -u deploy app php artisan config:clear
+            docker compose -f docker-compose.prod.yml exec -T -u deploy app php artisan route:clear
+            docker compose -f docker-compose.prod.yml exec -T -u deploy app php artisan view:clear
+            docker compose -f docker-compose.prod.yml exec -T -u deploy app php artisan migrate --force
+            docker compose -f docker-compose.prod.yml exec -T -u deploy app php artisan optimize
+            docker compose -f docker-compose.prod.yml exec -T -u deploy app php artisan queue:restart
