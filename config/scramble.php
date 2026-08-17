@@ -13,7 +13,7 @@ return [
      * Your API domain. By default, app domain is used. This is also a part of the default API routes
      * matcher, so when implementing your own, make sure you use this config if needed.
      */
-    'api_domain' => null,
+    'api_domain' => env('SCRAMBLE_API_DOMAIN'),
 
     /*
      * The path where your OpenAPI specification will be exported.
@@ -39,7 +39,7 @@ return [
         /*
          * Define the title of the documentation's website. App name is used when this config is `null`.
          */
-        'title' => null,
+        'title' => env('SCRAMBLE_DOCS_TITLE', 'Portify API'),
 
         /*
          * Define the theme of the documentation. Available options are `light`, `dark`, and `system`.

@@ -17,8 +17,6 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
 
         $this->hideSensitiveRequestDetails();
 
-        $isLocal = !$this->app->environment('local');
-
         /*Telescope::filter(function (IncomingEntry $entry) use ($isLocal) {
             return $isLocal ||
                    $entry->isReportableException() ||
@@ -55,7 +53,16 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
     protected function gate(): void
     {
         Gate::define('viewTelescope', function () {
-            return true;
+            if ($this->app->environment('local')) {
+                return true;
+            }
+
+            $allowedIps = array_filter(array_map(
+                'trim',
+                explode(',', (string) env('TELESCOPE_ALLOWED_IPS', ''))
+            ));
+
+            return in_array(request()->ip(), $allowedIps, true);
         });
     }
 }

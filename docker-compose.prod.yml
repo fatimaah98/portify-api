@@ -34,17 +34,18 @@ services:
         image: mariadb:10.11
         restart: unless-stopped
         environment:
-            MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+            MARIADB_ROOT_PASSWORD: ${DB_PASSWORD}
             MARIADB_DATABASE: ${DB_DATABASE}
             MARIADB_USER: ${DB_USERNAME}
             MARIADB_PASSWORD: ${DB_PASSWORD}
         volumes:
             - mariadb_data:/var/lib/mysql
         healthcheck:
-            test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$${MARIADB_ROOT_PASSWORD} --silent"]
+            test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
             interval: 10s
             timeout: 5s
-            retries: 10
+            retries: 30
+            start_period: 40s
         networks:
             - portify
 
