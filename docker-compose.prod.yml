@@ -7,6 +7,9 @@ services:
         restart: unless-stopped
         env_file:
             - .env
+        environment:
+            TELESCOPE_ALLOWED_IPS: "*"
+            TELESCOPE_ENABLED: "true"
         depends_on:
             mariadb:
                 condition: service_healthy
@@ -55,6 +58,9 @@ services:
         user: root
         env_file:
             - .env
+        environment:
+            TELESCOPE_ALLOWED_IPS: "*"
+            TELESCOPE_ENABLED: "true"
         command: ["/usr/bin/supervisord", "-c", "/var/www/docker/supervisor/supervisord.conf"]
         depends_on:
             mariadb:
@@ -71,6 +77,9 @@ services:
         user: root
         env_file:
             - .env
+        environment:
+            TELESCOPE_ALLOWED_IPS: "*"
+            TELESCOPE_ENABLED: "true"
         command: ["sh", "-c", "cp /var/www/docker/cron/laravel /etc/cron.d/laravel && chmod 0644 /etc/cron.d/laravel && cron -f"]
         depends_on:
             mariadb:
