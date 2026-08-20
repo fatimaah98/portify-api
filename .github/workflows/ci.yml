@@ -37,6 +37,5 @@ jobs:
       - name: Validate compose
         run: docker compose -f docker-compose.prod.yml config
 
-      - name: Build Docker images
+      - name: Build Docker image
         run: docker build -t portify-api:test .
-      - run: docker build -t portify-nginx:test -f docker/nginx/Dockerfile .

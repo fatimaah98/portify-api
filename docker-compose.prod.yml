@@ -10,28 +10,14 @@ services:
         environment:
             TELESCOPE_ALLOWED_IPS: "*"
             TELESCOPE_ENABLED: "true"
+        ports:
+            - "127.0.0.1:${APP_FPM_PORT:-9000}:9000"
         depends_on:
             mariadb:
                 condition: service_healthy
         volumes:
-            - portify_storage:/var/www/storage
+            - ./storage:/var/www/storage
             - portify_cache:/var/www/bootstrap/cache
-        networks:
-            - portify
-
-    nginx:
-        build:
-            context: .
-            dockerfile: docker/nginx/Dockerfile
-        restart: unless-stopped
-        ports:
-            - "${APP_HTTP_PORT:-80}:80"
-            - "${APP_HTTPS_PORT:-443}:443"
-        volumes:
-            - portify_storage:/var/www/storage:ro
-            - /etc/letsencrypt:/etc/letsencrypt:ro
-        depends_on:
-            - app
         networks:
             - portify
 
@@ -68,7 +54,7 @@ services:
             mariadb:
                 condition: service_healthy
         volumes:
-            - portify_storage:/var/www/storage
+            - ./storage:/var/www/storage
             - portify_cache:/var/www/bootstrap/cache
         networks:
             - portify
@@ -87,7 +73,7 @@ services:
             mariadb:
                 condition: service_healthy
         volumes:
-            - portify_storage:/var/www/storage
+            - ./storage:/var/www/storage
             - portify_cache:/var/www/bootstrap/cache
         networks:
             - portify
@@ -98,5 +84,4 @@ networks:
 
 volumes:
     mariadb_data:
-    portify_storage:
     portify_cache:
