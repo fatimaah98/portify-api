@@ -76,3 +76,4 @@ networks:
 volumes:
     mariadb_data:
         driver: local
+        
