@@ -38,8 +38,6 @@ services:
     mariadb:
         image: mariadb:10.11
         restart: unless-stopped
-        ports:
-            - "127.0.0.1:${DB_EXTERNAL_PORT:-3306}:3306"
         environment:
             MARIADB_ROOT_PASSWORD: ${DB_PASSWORD}
             MARIADB_DATABASE: ${DB_DATABASE}
