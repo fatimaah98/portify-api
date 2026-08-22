@@ -22,7 +22,7 @@ return [
     // Credentialed browser requests need explicit allowed origins.
     'allowed_origins' => array_filter(explode(',', env(
         'CORS_ALLOWED_ORIGINS',
-        'http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173'
+        'https://dashboard.portify.ir,http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173'
     ))),
 
     'allowed_origins_patterns' => [],
