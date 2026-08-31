@@ -10,10 +10,9 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Drivers\Gd\Driver as GdDriver;
 use Intervention\Image\Encoders\WebpEncoder;
 use Intervention\Image\ImageManager;
-use Laravel\Sentinel\Drivers\Driver;
-
 
 class ProcessImageJob implements ShouldQueue
 {
@@ -42,7 +41,7 @@ class ProcessImageJob implements ShouldQueue
             $originalPath = $this->mediaLibrary->path;
             $absolutePath = $disk->path($originalPath);
             $newRelativePath = preg_replace('/\.[^.]+$/', '.webp', $originalPath);
-            $manager = ImageManager::usingDriver(Driver::class);
+            $manager = new ImageManager(new GdDriver());
             $image = $manager->decodePath($absolutePath);
             $encoded = $image->encode(new WebpEncoder(50));
             $disk->put($newRelativePath, $encoded);
