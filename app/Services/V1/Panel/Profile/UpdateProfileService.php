@@ -14,7 +14,10 @@ class UpdateProfileService
 {
     public function execute(UpdateProfileData $dto, User $user): User
     {
-        $update = array_filter($dto->only("fullname", "email", "phone", "domain")->toArray(), fn($item) => !($item instanceof Optional));
+        /* the panel posts the whole form every time, so a field the user has not filled arrives as null
+           and must be left alone; an empty string is an explicit clear and is still written */
+        $filled = fn($item) => !($item instanceof Optional) && !is_null($item);
+        $update = array_filter($dto->only("fullname", "email", "phone", "domain")->toArray(), $filled);
         if ($dto->password && !$dto->password instanceof Optional) {
             if (Hash::check($dto->current_password, $user->password)) {
                 $update['password'] = Hash::make($dto->password);
@@ -25,7 +28,7 @@ class UpdateProfileService
         }
         if (isset($update["fullname"])) unset($update["fullname"]);
         $user->update($update);
-        $update = array_filter($dto->only("job_title", "experience", "quote", 'about')->toArray(), fn($item) => !($item instanceof Optional));
+        $update = array_filter($dto->only("job_title", "experience", "quote", 'about')->toArray(), $filled);
         $profile = $user->profile;
         if ($dto->avatar && !($dto->avatar instanceof Optional)) {
             if ($profile->avatar) {
