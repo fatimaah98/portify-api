@@ -19,7 +19,8 @@ jobs:
 
     env:
       # Registry runs on the server itself, bound to loopback, and is reached
-      # through the SSH tunnel opened below. The server cannot reach ghcr.io.
+      # through the SSH tunnel opened below. The server has no egress to
+      # github.com or ghcr.io, so everything it needs is pushed to it.
       IMAGE: 127.0.0.1:5000/portify-api
 
     steps:
@@ -92,6 +93,20 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      # The server cannot fetch from github.com, so the only repo file it needs
+      # at runtime is pushed to it here. Application code ships in the image.
+      - name: Copy the compose file to the server
+        env:
+          SSH_HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          scp -i "$HOME/.ssh/deploy_key" -P 22 docker-compose.prod.yml \
+            "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/docker-compose.prod.yml"
+
+      # Every command below must stay on ONE line: script_stop injects an
+      # exit-code check between lines, which corrupts multi-line quoted strings.
+      # `timeout` keeps a hung command from stalling the job for 15 minutes.
       - name: Release on the server
         uses: appleboy/ssh-action@v1.0.3
         env:
@@ -106,17 +121,8 @@ jobs:
           envs: APP_IMAGE
           script: |
             cd "${{ secrets.DEPLOY_PATH }}"
-            git pull --ff-only
-            # Pull the exact tag directly rather than via `compose pull`, so the
-            # deployed image can never be a stale local one.
-            docker pull "$APP_IMAGE"
-            # Keep the local default tag pointing at what is deployed, so a
-            # manual `docker compose up -d` without APP_IMAGE still works.
+            timeout 300 docker pull "$APP_IMAGE"
             docker tag "$APP_IMAGE" portify-api:latest
-            docker compose -f docker-compose.prod.yml up -d --remove-orphans
-            docker compose -f docker-compose.prod.yml exec -T -u deploy app sh -lc '
-              php artisan migrate --force &&
-              php artisan optimize &&
-              php artisan queue:restart
-            '
+            timeout 300 docker compose -f docker-compose.prod.yml up -d --remove-orphans
+            timeout 300 docker compose -f docker-compose.prod.yml exec -T -u deploy app sh -lc 'php artisan migrate --force && php artisan optimize && php artisan queue:restart'
             docker image prune -f
