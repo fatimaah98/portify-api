@@ -4,6 +4,7 @@ namespace App\Services\V1\Panel\Portfolio;
 
 use App\Data\V1\General\CreateMediaData;
 use App\Data\V1\Panel\Portfolio\UpdatePortfolioData;
+use App\Http\Resources\V1\Panel\Portfolio\PortfolioResource;
 use App\Models\User;
 use App\Services\V1\General\Media\CreateMediaService;
 use Spatie\LaravelData\Optional;
@@ -27,6 +28,6 @@ class UpdatePortfolioService
             $update["cv_id"] = (new CreateMediaService())->execute($profileDto)->id;
         }
         $user->portfolio()->update($update);
-        return $user->portfolio->fresh();
+        return new PortfolioResource($user->portfolio->fresh()->load("cv"));
     }
 }
