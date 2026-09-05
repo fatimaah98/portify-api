@@ -43,13 +43,42 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -p 22 "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          ssh -f -N -o ExitOnForwardFailure=yes -i ~/.ssh/deploy_key \
-            -L 5000:127.0.0.1:5000 -p 22 "$SSH_USER@$SSH_HOST"
-          if ! curl -sf http://127.0.0.1:5000/v2/ >/dev/null; then
-            echo "::error::Registry not answering on the server. Start it once with:"
-            echo "::error::docker run -d --restart unless-stopped --name portify-registry -p 127.0.0.1:5000:5000 -v portify_registry:/var/lib/registry registry:2"
-            exit 1
+          SSH="ssh -i $HOME/.ssh/deploy_key -p 22 $SSH_USER@$SSH_HOST"
+
+          # Bring the registry up if it is not already running. It is bound to
+          # loopback on the server, so it is only reachable over this tunnel.
+          $SSH 'sh -s' <<'EOS'
+          set -e
+          if [ "$(docker inspect -f '{{.State.Running}}' portify-registry 2>/dev/null)" != "true" ]; then
+            docker rm -f portify-registry >/dev/null 2>&1 || true
+            docker run -d --restart unless-stopped --name portify-registry \
+              -p 127.0.0.1:5000:5000 \
+              -v portify_registry:/var/lib/registry \
+              registry:2
           fi
+          EOS
+
+          # Output is redirected to a file so the backgrounded ssh does not hold
+          # the step's stdout pipe open (that would hang the job).
+          ssh -f -N -o ExitOnForwardFailure=yes -i "$HOME/.ssh/deploy_key" \
+            -L 5000:127.0.0.1:5000 -p 22 "$SSH_USER@$SSH_HOST" \
+            >/dev/null 2>/tmp/tunnel.log || {
+              echo "::error::Could not open the SSH tunnel:"
+              cat /tmp/tunnel.log
+              exit 1
+            }
+
+          for i in $(seq 1 20); do
+            curl -sf http://127.0.0.1:5000/v2/ >/dev/null && exit 0
+            sleep 2
+          done
+
+          echo "::error::Registry is not answering through the tunnel."
+          echo "::error::Container state on the server:"
+          $SSH 'docker ps -a --filter name=portify-registry; docker logs --tail 30 portify-registry 2>&1 || true'
+          echo "::error::If the container looks healthy, sshd on the server is probably refusing"
+          echo "::error::port forwarding - check: sudo sshd -T | grep -i allowtcpforwarding"
+          exit 1
 
       - name: Build and push to the server registry
         uses: docker/build-push-action@v6
@@ -78,7 +107,9 @@ jobs:
           script: |
             cd "${{ secrets.DEPLOY_PATH }}"
             git pull --ff-only
-            docker compose -f docker-compose.prod.yml pull app
+            # Pull the exact tag directly rather than via `compose pull`, so the
+            # deployed image can never be a stale local one.
+            docker pull "$APP_IMAGE"
             # Keep the local default tag pointing at what is deployed, so a
             # manual `docker compose up -d` without APP_IMAGE still works.
             docker tag "$APP_IMAGE" portify-api:latest
