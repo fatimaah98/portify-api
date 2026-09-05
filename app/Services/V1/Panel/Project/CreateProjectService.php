@@ -25,7 +25,7 @@ class CreateProjectService
                 "alt" => $data->title,
                 "file" => $data->image
             ]);
-            $create['image_id'] = (new CreateMediaService())->execute($dto)->id;
+            $create['media_id'] = (new CreateMediaService())->execute($dto)->id;
         }
         $project = $user->projects()->create($create);
         if ($data->links && !$data->links instanceof Optional) {

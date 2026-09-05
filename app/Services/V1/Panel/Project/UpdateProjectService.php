@@ -20,14 +20,15 @@ class UpdateProjectService
             if ($project->media) {
                 $project->media()->delete();
             }
+            $title = (!$data->title instanceof Optional && $data->title) ? $data->title : $project->title;
             $dto = CreateMediaData::from([
-                "alt" => $data->title ?? $project->title,
-                "title" => $data->title ?? $project->title,
-                "description" => $data->description ?? $project->description,
+                "alt" => $title,
+                "title" => $title,
                 "file" => $data->image,
+                "user_id" => $project->user_id,
                 "ip" => request()->getClientIp(),
             ]);
-            $update['media_id'] = (new CreateMediaService())->execute($dto);
+            $update['media_id'] = (new CreateMediaService())->execute($dto)->id;
         }
         if ($data->links && !$data->links instanceof Optional) {
             $project->links()->delete();
