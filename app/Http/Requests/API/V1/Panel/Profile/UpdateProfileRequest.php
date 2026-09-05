@@ -2,9 +2,11 @@
 
 namespace App\Http\Requests\API\V1\Panel\Profile;
 
+use App\Enum\UserStatusEnum;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class UpdateProfileRequest extends FormRequest
 {
@@ -31,6 +33,9 @@ class UpdateProfileRequest extends FormRequest
             "location" => ["nullable", "string"],
             "quote" => ['nullable', 'string'],
             "about" => ['nullable', 'string'],
+            /* the status the portfolio shows (open to work, hired ...), checked against the enum so a
+               value the model cast cannot read never reaches the column */
+            "status" => ['nullable', 'integer', Rule::in(array_column(UserStatusEnum::cases(), "value"))],
             "fullname" => ['nullable', 'string'],
             "email" => ['nullable', 'string', 'email'],
             "password" => ['nullable', 'string', 'min:8', "confirmed"],
@@ -38,6 +43,16 @@ class UpdateProfileRequest extends FormRequest
             "skills" => ['nullable', 'array'],
             "skills.*.title" => ['nullable', 'string'],
             "skills.*.percent" => ['nullable', 'integer', "min:0", "max:100"],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            "status.in" => "وضعیت انتخاب‌شده معتبر نیست.",
         ];
     }
 }

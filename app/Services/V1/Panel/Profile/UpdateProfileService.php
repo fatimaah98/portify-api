@@ -28,7 +28,7 @@ class UpdateProfileService
         }
         if (isset($update["fullname"])) unset($update["fullname"]);
         $user->update($update);
-        $update = array_filter($dto->only("job_title", "experience", "quote", 'about')->toArray(), $filled);
+        $update = array_filter($dto->only("job_title", "experience", "quote", 'about', "status")->toArray(), $filled);
         $profile = $user->profile;
         if ($dto->avatar && !($dto->avatar instanceof Optional)) {
             if ($profile->avatar) {
