@@ -10,7 +10,7 @@ class UpdatePortfolioData extends Data
 {
     public function __construct(
         public UploadedFile|Optional $cv,
-        public string|Optional       $theme,
+        public string|Optional       $template,
         public bool|Optional         $is_published,
     )
     {

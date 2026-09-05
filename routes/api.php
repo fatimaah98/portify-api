@@ -13,6 +13,7 @@ Route::group([
     "as" => "v1."
 ], function () {
     Route::group([], base_path("routes/api/auth.php"));
+    Route::group([], base_path("routes/api/package.php"));
 
     /**
      * general Routes
@@ -47,6 +48,7 @@ Route::group([
         Route::group([], base_path("routes/api/panel-menu.php"));
         Route::group([], base_path("routes/api/panel-portfolio.php"));
         Route::group([], base_path("routes/api/panel-media.php"));
+        Route::group([], base_path("routes/api/panel-package.php"));
     });
 
     Route::any('test', TestController::class)->name('test');

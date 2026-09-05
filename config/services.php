@@ -35,4 +35,22 @@ return [
         ],
     ],
 
+    /*
+     * No provider is wired yet: the log driver writes the message to the application log.
+     * Adding a real panel means one more branch in SendSmsService and the keys below.
+     */
+    'sms' => [
+        'driver' => env('SMS_DRIVER', 'log'),
+        'key' => env('SMS_API_KEY'),
+        'sender' => env('SMS_SENDER'),
+    ],
+
+    /*
+     * There is no payment gateway yet, so a paid plan sends the user to this chat and the
+     * admin activates the subscription with the packages:activate command.
+     */
+    'telegram' => [
+        'purchase_url' => env('TELEGRAM_PURCHASE_URL'),
+    ],
+
 ];

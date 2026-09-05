@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enum\TemplateEnum;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
@@ -28,7 +29,8 @@ class PortfolioSeeder extends Seeder
                 ]);
                 $user->portfolio()->update([
                     "is_published" => $datum['isPublished'],
-                    "theme" => empty($datum['theme']) ? null : $datum['theme'],
+                    /* the json still carries the legacy theme names, anything unknown starts on the free template */
+                    "template" => TemplateEnum::tryFrom($datum['theme'] ?? "") ?? TemplateEnum::NEON,
                 ]);
             }
         }

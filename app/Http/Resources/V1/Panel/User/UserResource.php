@@ -3,8 +3,10 @@
 namespace App\Http\Resources\V1\Panel\User;
 
 use App\Http\Resources\V1\Panel\ActivePackage\ActivePackageResource;
+use App\Http\Resources\V1\Panel\PackageRequest\PackageRequestResource;
 use App\Http\Resources\V1\Panel\Skill\SkillResource;
 use App\Models\User;
+use App\Services\V1\Panel\Package\CanActivateFreePackageService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -47,6 +49,13 @@ class UserResource extends JsonResource
                 return SkillResource::collection($this->userSkills);
             }),
             "active_package" => $this->whenLoaded("activePackage", new ActivePackageResource($this->activePackage)),
+            /* read from the same rule the subscribe endpoint enforces, so the button and the endpoint
+               can never disagree: the trial is given once and is never renewed */
+            "can_activate_free" => (new CanActivateFreePackageService())->execute($this->resource),
+            /* a paid plan the user picked and paid for outside the app, still waiting on the admin */
+            "pending_package_request" => $this->pendingPackageRequest
+                ? new PackageRequestResource($this->pendingPackageRequest)
+                : null,
         ];
     }
 }

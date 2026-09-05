@@ -9,6 +9,6 @@ class GetPortfolioService
 {
     public function execute(User $user): PortfolioResource
     {
-        return new PortfolioResource($user->load("userSkills"));
+        return new PortfolioResource($user->load(["userSkills", "activePackage.package"]));
     }
 }

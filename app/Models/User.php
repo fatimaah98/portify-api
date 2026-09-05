@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enum\PackageRequestStatusEnum;
 use App\Enum\RoleEnum;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -98,6 +99,27 @@ class User extends Authenticatable
 
     public function activePackage(): HasOne
     {
-        return $this->hasOne(UserPackage::class, 'user_id');
+        /* a renewal adds a second row, so the package that expires last is the active one */
+        return $this->hasOne(UserPackage::class, 'user_id')->latest("expired_at");
+    }
+
+    public function packages(): HasMany
+    {
+        /* the whole history, which is what tells whether the free trial was ever used */
+        return $this->hasMany(UserPackage::class, 'user_id');
+    }
+
+    public function packageRequests(): HasMany
+    {
+        /* paid plans have no gateway yet, so every request waits here until it is activated by hand */
+        return $this->hasMany(PackageRequest::class, 'user_id');
+    }
+
+    public function pendingPackageRequest(): HasOne
+    {
+        /* what the panel shows as "waiting for the payment to be confirmed" */
+        return $this->hasOne(PackageRequest::class, 'user_id')
+            ->where("status", PackageRequestStatusEnum::PENDING)
+            ->latest();
     }
 }

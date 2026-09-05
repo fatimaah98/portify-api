@@ -19,8 +19,19 @@ class ActivePackageResource extends JsonResource
         /**
          * @var UserPackage $this
          */
+        $isExpired = !$this->expired_at || $this->expired_at->isPast();
         return [
-            "expired_at" => ceil(Carbon::now()->diffInDays($this->expired_at)),
+            "id" => $this->id,
+            /* the plan itself, so the panel can name it without a second request */
+            "title" => $this->package?->title,
+            "type" => $this->package?->type,
+            "duration" => $this->package?->duration,
+            "started_at" => $this->started_at,
+            "expired_at" => $this->expired_at,
+            /* what the countdown and the warning banner are drawn from */
+            "days_left" => $isExpired ? 0 : max(0, (int)ceil(Carbon::now()->diffInDays($this->expired_at))),
+            /* true means the public site is already answering 403 */
+            "is_expired" => $isExpired,
         ];
     }
 }

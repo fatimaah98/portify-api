@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     "package_id",
     "started_at",
     "expired_at",
+    "first_warning_at",
+    "last_warning_at",
 ])]
 class UserPackage extends Model
 {
@@ -20,6 +22,8 @@ class UserPackage extends Model
     protected $casts = [
         "expired_at" => "datetime",
         "started_at" => "datetime",
+        "first_warning_at" => "datetime",
+        "last_warning_at" => "datetime",
     ];
 
     public function user(): BelongsTo

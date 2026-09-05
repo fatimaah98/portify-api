@@ -3,6 +3,7 @@
 namespace App\Http\Resources\V1\Panel\Portfolio;
 
 use App\Models\Portfolio;
+use App\Services\V1\General\Template\GetUserTemplatesService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -25,7 +26,9 @@ class PortfolioResource extends JsonResource
             // object, whose appended url is the short link (e.g. /6fqee7).
             "cv_id" => $this->cv_id,
             "cv" => $this->cv,
-            "theme" => $this->theme,
+            "template" => $this->template,
+            // what the current package covers, so the panel can lock the rest
+            "available_templates" => (new GetUserTemplatesService())->execute($this->user),
             "is_published" => $this->is_published,
             "created_at" => $this->created_at,
             "updated_at" => $this->updated_at,

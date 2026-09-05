@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enum\PackageTypeEnum;
 use App\Models\Package;
 use App\Models\User;
 use Carbon\Carbon;
@@ -16,8 +17,9 @@ class UserPackageSeeder extends Seeder
     {
         User::query()->each(function ($user) {
             if ($user instanceof User) {
+                /* the yearly plan, so seeded users can try every template */
                 $user->activePackage()->create([
-                    "package_id" => Package::first()->id,
+                    "package_id" => Package::firstWhere("type", PackageTypeEnum::YEARLY)->id,
                     "expired_at" => Carbon::now()->addYear()->subDays(90),
                 ]);
             }
