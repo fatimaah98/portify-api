@@ -23,6 +23,13 @@ jobs:
           extensions: bcmath, exif, fileinfo, gd, mbstring, pcntl, pdo_mysql, sqlite, xml, zip
           coverage: none
 
+      - name: Cache Composer downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ hashFiles('composer.lock', 'composer.json') }}
+          restore-keys: composer-
+
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
@@ -37,5 +44,18 @@ jobs:
       - name: Validate compose
         run: docker compose -f docker-compose.prod.yml config
 
+      - name: Set up Buildx
+        if: github.event_name == 'pull_request'
+        uses: docker/setup-buildx-action@v3
+
+      # On master the Deploy workflow builds and pushes the real image, so the
+      # image is only smoke-built here for pull requests.
       - name: Build Docker image
-        run: docker build -t portify-api:test .
+        if: github.event_name == 'pull_request'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: portify-api:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
