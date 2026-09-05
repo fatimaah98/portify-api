@@ -38,7 +38,7 @@ class UserResource extends JsonResource
             "id" => $this->id,
             "logo" => $this->profile->logo,
             "avatar" => $this->profile->avatar,
-            "fullname" => "$this->first_name $this->last_name",
+            "fullname" => $this->fullname,
             "job_title" => $this->profile->job_title,
             "experience" => $this->profile->experience,
             "location" => $this->address->city,

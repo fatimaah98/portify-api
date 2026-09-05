@@ -24,7 +24,7 @@ class PortfolioResource extends JsonResource
         /* "cv_id", "template", "is_published"*/
         return [
             "id" => $this->id,
-            "fullname" => "$this->first_name $this->last_name",
+            "fullname" => $this->fullname,
             "menu" => $this->menus->first()->items->where("active", true)->values()->toArray(),
             "avatar" => $this->profile->avatar,
             "logo" => $this->profile->logo,

@@ -9,6 +9,10 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 class LoginViaPasswordService
 {
+    /* the panel shows this sentence to the user, and the project has no lang files, so it lives here
+       next to the other user facing messages instead of behind a translation key */
+    public const INVALID_CREDENTIALS_MESSAGE = "شماره موبایل یا رمز عبور درست نیست.";
+
     /**
      * Create a new class instance.
      */
@@ -16,10 +20,10 @@ class LoginViaPasswordService
     {
         $user = User::firstWhere("phone", $data->username);
         if (!$user) {
-            throw new BadRequestHttpException(__("reponse.Username or password is incorrect"));
+            throw new BadRequestHttpException(self::INVALID_CREDENTIALS_MESSAGE);
         }
         if (!Hash::check($data->password, $user->password)) {
-            throw new BadRequestHttpException(__("reponse.Username or password is incorrect"));
+            throw new BadRequestHttpException(self::INVALID_CREDENTIALS_MESSAGE);
         }
         $token = $user->createToken("login")->plainTextToken;
         return [

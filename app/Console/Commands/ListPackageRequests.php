@@ -32,7 +32,7 @@ class ListPackageRequests extends Command
             $packageRequests->map(fn(PackageRequest $packageRequest) => [
                 $packageRequest->created_at->toDateTimeString(),
                 $packageRequest->user?->phone,
-                trim("{$packageRequest->user?->first_name} {$packageRequest->user?->last_name}"),
+                $packageRequest->user?->fullname,
                 $packageRequest->package?->title,
                 strtolower($packageRequest->status->name),
                 /* ready to paste: the type name is exactly what packages:activate takes */

@@ -8,6 +8,7 @@ use App\Enum\RoleEnum;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasVersion4Uuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -29,11 +30,15 @@ use Laravel\Sanctum\HasApiTokens;
     "status",
     "role",
 ])]
-#[Hidden(['password', 'remember_token'])]
+/* the api speaks a single fullname, so the two columns behind it stay out of every response */
+#[Hidden(['password', 'remember_token', 'first_name', 'last_name'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, HasApiTokens, HasVersion4Uuids;
+
+    /* fullname is not a column, so it is appended to make sure a plain User in a response carries it */
+    protected $appends = ["fullname"];
 
     /**
      * Get the attributes that should be cast.
@@ -47,6 +52,15 @@ class User extends Authenticatable
             'password' => 'hashed',
             "role" => RoleEnum::class
         ];
+    }
+
+    /**
+     * The whole name lives in first_name and last_name is a leftover, so this is the one place the
+     * two columns are joined. Writers keep mapping fullname to first_name themselves.
+     */
+    protected function fullname(): Attribute
+    {
+        return Attribute::get(fn() => trim("$this->first_name $this->last_name"));
     }
 
     public function profile(): HasOne
