@@ -55,12 +55,12 @@ class UpdateProfileService
         }
         $profile->update($update);
         if ($dto->location && !($dto->location instanceof Optional)) {
-            if ($user->address) $user->address->update([
-                "city" => $dto->location,
-            ]);
-            $user->address()->create([
-                "city" => $dto->location,
-            ]);
+            /* one row per user: the old branch updated the existing address and then created a second
+               one anyway, and address() is a hasOne, so it would start returning either of them */
+            $user->address()->updateOrCreate(
+                ["user_id" => $user->id],
+                ["city" => $dto->location]
+            );
         }
         if ($dto->skills && !($dto->skills instanceof Optional)) {
             $user->skills()->detach();

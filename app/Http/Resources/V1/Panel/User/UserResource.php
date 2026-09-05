@@ -41,7 +41,9 @@ class UserResource extends JsonResource
             "fullname" => $this->fullname,
             "job_title" => $this->profile->job_title,
             "experience" => $this->profile->experience,
-            "location" => $this->address->city,
+            /* addresses.city is a required column, so there is no empty row to create at registration:
+               a user has no address until the profile is saved with a location */
+            "location" => $this->address?->city,
             "status" => $this->profile->status,
             "quote" => $this->profile->quote,
             "about" => $this->profile->about,

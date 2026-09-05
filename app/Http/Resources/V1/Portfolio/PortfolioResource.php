@@ -34,7 +34,8 @@ class PortfolioResource extends JsonResource
             "about" => $this->profile->about,
             "status" => $this->profile->status,
             "skills" => $this->whenLoaded("userSkills", SkillResource::collection($this->userSkills)),
-            "location" => $this->address->city,
+            /* no address row exists until the user saves a location in the panel */
+            "location" => $this->address?->city,
             "cv" => $this->portfolio->cv,
             "template" => $this->template($this->resource),
             "is_published" => $this->portfolio->is_published,
