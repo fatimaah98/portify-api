@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Enum\PackageTypeEnum;
 use App\Models\Package;
 use App\Models\User;
-use Carbon\Carbon;
+use App\Services\V1\Panel\Package\ActivateUserPackageService;
 use Illuminate\Database\Seeder;
 
 class UserPackageSeeder extends Seeder
@@ -15,13 +15,18 @@ class UserPackageSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->each(function ($user) {
+        /* the yearly plan, so seeded users can try every template */
+        $package = Package::firstWhere("type", PackageTypeEnum::YEARLY);
+        if (!$package) {
+            /* PackageSeeder has not run, and a subscription without a plan is not worth writing */
+            return;
+        }
+        $activate = new ActivateUserPackageService();
+        User::query()->each(function ($user) use ($activate, $package) {
             if ($user instanceof User) {
-                /* the yearly plan, so seeded users can try every template */
-                $user->activePackage()->create([
-                    "package_id" => Package::firstWhere("type", PackageTypeEnum::YEARLY)->id,
-                    "expired_at" => Carbon::now()->addYear()->subDays(90),
-                ]);
+                /* written by the same service the activation commands use, so a seeded row can never
+                   say one plan and carry the period of another */
+                $activate->execute($user, $package);
             }
         });
     }

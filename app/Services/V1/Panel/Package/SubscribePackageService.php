@@ -9,7 +9,6 @@ use App\Http\Resources\V1\Panel\ActivePackage\ActivePackageResource;
 use App\Models\Package;
 use App\Models\User;
 use App\Models\UserPackage;
-use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Facades\Cache;
 
@@ -50,17 +49,14 @@ class SubscribePackageService
             if (!(new CanActivateFreePackageService())->execute($user)) {
                 throw new Exception(self::FREE_USED_MESSAGE);
             }
-            return $user->packages()->create([
-                "package_id" => $package->id,
-                "started_at" => Carbon::now(),
-                "expired_at" => Carbon::now()->addDays($package->duration),
-            ]);
+            /* the same writer the activation commands use, so the trial period comes from the plan too */
+            return (new ActivateUserPackageService())->execute($user, $package);
         });
         if (!$userPackage) {
             /* the lock is held by another request of the same user, so this one is the duplicate click */
             throw new Exception(self::FREE_USED_MESSAGE);
         }
-        return $userPackage->setRelation("package", $package);
+        return $userPackage;
     }
 
     /**
