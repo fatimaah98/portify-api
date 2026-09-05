@@ -19,11 +19,13 @@ return [
 
     'allowed_methods' => ['*'],
 
-    // Credentialed browser requests need explicit allowed origins.
-    'allowed_origins' => array_filter(explode(',', env(
+    // Credentialed browser requests need explicit allowed origins, so a wildcard is not an option
+    // here: every host the panel is served from has to be listed, www included. Values are trimmed
+    // because the list is edited by hand in the server .env and a stray space breaks the match.
+    'allowed_origins' => array_filter(array_map('trim', explode(',', env(
         'CORS_ALLOWED_ORIGINS',
-        'https://dashboard.portify.ir,http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173'
-    ))),
+        'https://portify.ir,https://www.portify.ir,https://dashboard.portify.ir,http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173'
+    )))),
 
     'allowed_origins_patterns' => [],
 
