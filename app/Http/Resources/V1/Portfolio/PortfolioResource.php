@@ -3,6 +3,7 @@
 namespace App\Http\Resources\V1\Portfolio;
 
 use App\Enum\TemplateEnum;
+use App\Http\Resources\V1\Panel\ActivePackage\ActivePackageResource;
 use App\Http\Resources\V1\Panel\Skill\SkillResource;
 use App\Models\User;
 use App\Services\V1\General\Template\GetUserTemplatesService;
@@ -37,6 +38,12 @@ class PortfolioResource extends JsonResource
             /* no address row exists until the user saves a location in the panel */
             "location" => $this->address?->city,
             "cv" => $this->portfolio->cv,
+            /* the plan the template below was resolved from, through the same resource the panel reads,
+               so the two sides cannot disagree on the tier. The whole general group sits behind
+               CheckPackageExpiresMiddleware, so a missing or expired subscription never reaches here */
+            "active_package" => $this->activePackage
+                ? new ActivePackageResource($this->activePackage)
+                : null,
             "template" => $this->template($this->resource),
             "is_published" => $this->portfolio->is_published,
         ];
