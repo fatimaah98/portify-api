@@ -8,6 +8,9 @@ class ProjectListService
 {
     public function execute(User $user, int $perPage = 10)
     {
-        return $user->projects()->orderByDesc("created_at")->paginate($perPage);
+        return $user->projects()
+            ->with(["media", "links"])
+            ->orderByDesc("created_at")
+            ->paginate($perPage);
     }
 }

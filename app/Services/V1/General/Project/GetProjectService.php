@@ -11,7 +11,7 @@ class GetProjectService
     public function execute(User $user, Project $project)
     {
         if ($project->user()->is($user)) {
-            return $project;
+            return $project->load(["media", "links"]);
         } else {
             throw new AuthenticationException(__("response.You do not have access to this project"));
         }
