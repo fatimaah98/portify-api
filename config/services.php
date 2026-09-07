@@ -45,12 +45,4 @@ return [
         'sender' => env('SMS_SENDER'),
     ],
 
-    /*
-     * There is no payment gateway yet, so a paid plan sends the user to this chat and the
-     * admin activates the subscription with the packages:activate command.
-     */
-    'telegram' => [
-        'purchase_url' => env('TELEGRAM_PURCHASE_URL'),
-    ],
-
 ];

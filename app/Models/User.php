@@ -125,13 +125,13 @@ class User extends Authenticatable
 
     public function packageRequests(): HasMany
     {
-        /* paid plans have no gateway yet, so every request waits here until it is activated by hand */
+        /* paid package selections wait here until the admin reviews them */
         return $this->hasMany(PackageRequest::class, 'user_id');
     }
 
     public function pendingPackageRequest(): HasOne
     {
-        /* what the panel shows as "waiting for the payment to be confirmed" */
+        /* the user's latest package selection that is still waiting for the admin */
         return $this->hasOne(PackageRequest::class, 'user_id')
             ->where("status", PackageRequestStatusEnum::PENDING)
             ->latest();

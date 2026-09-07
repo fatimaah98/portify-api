@@ -20,7 +20,8 @@ class PackageRequestResource extends JsonResource
          */
         return [
             "id" => $this->id,
-            /* the plan the user was sent to telegram for, so the panel can name what is being waited on */
+            "package_id" => $this->package_id,
+            /* enough package data for both the subscribe response and the pending selection in the panel */
             "title" => $this->package?->title,
             "type" => $this->package?->type,
             "status" => $this->status,

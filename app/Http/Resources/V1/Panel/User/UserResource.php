@@ -54,7 +54,7 @@ class UserResource extends JsonResource
             /* read from the same rule the subscribe endpoint enforces, so the button and the endpoint
                can never disagree: the trial is given once and is never renewed */
             "can_activate_free" => (new CanActivateFreePackageService())->execute($this->resource),
-            /* a paid plan the user picked and paid for outside the app, still waiting on the admin */
+            /* the latest paid package selection that is still waiting for the admin */
             "pending_package_request" => $this->pendingPackageRequest
                 ? new PackageRequestResource($this->pendingPackageRequest)
                 : null,

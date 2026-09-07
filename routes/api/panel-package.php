@@ -13,6 +13,6 @@ Route::group([
 ], function () {
     /* the same catalog the public route serves, so the panel does not need a second shape */
     Route::get("/", PackageListController::class)->name("list");
-    /* one endpoint for all three plans: free starts now, a paid one is sent to telegram */
+    /* free activates immediately; paid selections wait for the admin as pending requests */
     Route::post("/{package}/subscribe", SubscribePackageController::class)->name("subscribe");
 });

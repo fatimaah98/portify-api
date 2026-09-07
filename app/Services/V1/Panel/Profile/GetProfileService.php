@@ -8,8 +8,8 @@ class GetProfileService
 {
     public function execute(): UserResource
     {
-        /* activePackage.package feeds the subscription box in the panel, and the pending request
-           is what it shows while a paid plan waits for the admin */
+        /* activePackage.package exposes an immediately activated free plan or the current paid plan;
+           the pending request shows the latest paid selection while it waits for the admin */
         return new UserResource(request()->user()
             ->load(
                 "profile.logo",
