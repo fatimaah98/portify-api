@@ -25,7 +25,7 @@ class CreateServiceRequest extends FormRequest
     {
         return [
             "title" => ['required', 'string'],
-            "icon" => ['required', 'string'],
+            "icon" => ['sometimes', 'nullable', 'string'],
             "description" => ['nullable', 'string'],
         ];
     }

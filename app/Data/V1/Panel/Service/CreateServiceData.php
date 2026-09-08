@@ -9,7 +9,7 @@ class CreateServiceData extends Data
 {
     public function __construct(
         public string          $title,
-        public string          $icon,
+        public string|null|Optional $icon,
         public string|Optional $description,
     )
     {
