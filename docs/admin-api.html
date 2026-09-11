@@ -1,0 +1,321 @@
+<title>Portify Admin API</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f5f8fc;--paper:#fff;--ink:#10243a;--muted:#5f7185;--line:#d9e3ee;--blue:#1769d2;--blue-soft:#e9f2ff;--green:#13795b;--green-soft:#e7f7f1;--amber:#a85d00;--amber-soft:#fff3dd;--red:#b42336;--red-soft:#ffedf0;--code:#0d2135;--code-ink:#dceafa;--shadow:0 16px 40px rgba(24,57,91,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#091521;--paper:#102235;--ink:#edf5fc;--muted:#9eb1c4;--line:#294158;--blue:#71afff;--blue-soft:#173654;--green:#65d5b2;--green-soft:#123b35;--amber:#ffc56f;--amber-soft:#493419;--red:#ff8e9d;--red-soft:#4a2029;--code:#07111c;--code-ink:#dceafa;--shadow:0 18px 44px rgba(0,0,0,.24)}}
+:root[data-theme="dark"]{--bg:#091521;--paper:#102235;--ink:#edf5fc;--muted:#9eb1c4;--line:#294158;--blue:#71afff;--blue-soft:#173654;--green:#65d5b2;--green-soft:#123b35;--amber:#ffc56f;--amber-soft:#493419;--red:#ff8e9d;--red-soft:#4a2029;--code:#07111c;--code-ink:#dceafa;--shadow:0 18px 44px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.85;padding:0 20px 64px;direction:rtl}a{color:var(--blue)}.shell{max-width:1240px;margin:auto}.mast{padding-block:54px 34px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}.eyebrow{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--blue);direction:ltr;text-align:right}.mast h1{font-size:clamp(34px,5vw,68px);line-height:1.08;margin:12px 0;text-wrap:balance}.lead{font-size:18px;color:var(--muted);max-width:720px;margin:0}.stamp{direction:ltr;text-align:left;font:500 12px "IBM Plex Mono",monospace;color:var(--muted)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:52px;padding-top:34px}.toc{position:sticky;top:20px;align-self:start;border-right:2px solid var(--line);padding-right:18px}.toc strong{font-size:13px}.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:13px}.toc a:hover,.toc a:focus{color:var(--blue)}main{min-width:0}.section{padding-block:8px 42px;border-bottom:1px solid var(--line)}.section+ .section{padding-top:42px}h2{font-size:27px;margin:0 0 12px;text-wrap:balance}h3{font-size:20px;margin:0;text-wrap:balance}p{max-width:70ch}.note{background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 24%,var(--line));padding:16px 18px}.note strong{color:var(--blue)}
+.endpoint{margin-top:28px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}.endpoint-head{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}.method{direction:ltr;font:600 12px "IBM Plex Mono",monospace;padding:5px 9px;background:var(--green-soft);color:var(--green)}.method.patch{background:var(--amber-soft);color:var(--amber)}.method.post{background:var(--blue-soft);color:var(--blue)}.path{direction:ltr;text-align:left;font:600 14px "IBM Plex Mono",monospace;overflow-x:auto}.endpoint-body{padding:20px}.meta{display:grid;grid-template-columns:140px 1fr;gap:8px 20px;margin:18px 0}.meta dt{font-size:12px;color:var(--muted);font-weight:700}.meta dd{margin:0}.table-wrap{overflow-x:auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:680px;font-size:13px}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--bg);color:var(--muted);font-size:11px}code,.mono{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed}pre{margin:14px 0 0;padding:18px;overflow-x:auto;background:var(--code);color:var(--code-ink);font:12px/1.65 "IBM Plex Mono",monospace;direction:ltr;text-align:left}pre code{direction:ltr}.badge{display:inline-block;padding:2px 8px;font-size:11px;font-weight:700;background:var(--blue-soft);color:var(--blue)}.status{font:600 11px "IBM Plex Mono",monospace;direction:ltr}.status.ok{color:var(--green)}.status.err{color:var(--red)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fact{border-top:3px solid var(--blue);padding:14px 0}.fact b{display:block;font-size:14px}.fact span{font-size:13px;color:var(--muted)}.footer{padding-top:32px;color:var(--muted);font-size:13px}.print-only{display:none}@media(max-width:760px){body{padding-inline:16px}.mast{grid-template-columns:1fr;padding-block:34px 24px}.stamp{display:none}.layout{grid-template-columns:1fr;gap:24px}.toc{position:static;border-right:0;border-bottom:1px solid var(--line);padding:0 0 16px;display:flex;gap:12px;overflow-x:auto}.toc strong{display:none}.toc a{white-space:nowrap}.grid{grid-template-columns:1fr}.endpoint-head{grid-template-columns:1fr}.path{text-align:right}.meta{grid-template-columns:1fr;gap:2px}.meta dd{margin-bottom:10px}}
+@media print{body{background:#fff;color:#111;padding:0}.toc{display:none}.layout{display:block}.endpoint{box-shadow:none;break-inside:avoid}.mast{padding-top:0}.print-only{display:block}}
+</style>
+<div class="shell">
+<header class="mast"><div><div class="eyebrow">PORTIFY / API V1 / ADMIN</div><h1>راهنمای API ادمین</h1><p class="lead">قرارداد یکپارچه برای مدیریت کاربران، نقش‌ها و تأیید اشتراک‌هایی که پرداخت آن‌ها خارج از سامانه انجام شده است.</p></div><div class="stamp">Version 1.0<br>Admin access only</div></header>
+<div class="layout">
+<nav class="toc" aria-label="فهرست"><strong>در این سند</strong><a href="#security">دسترسی و امنیت</a><a href="#conventions">قرارداد عمومی</a><a href="#users-list">لیست کاربران</a><a href="#user-detail">جزئیات کاربر</a><a href="#role">تغییر نقش</a><a href="#requests">درخواست‌های پکیج</a><a href="#approve">تأیید اشتراک</a><a href="#errors">خطاها</a></nav>
+<main>
+<section class="section" id="security">
+<h2>دسترسی و امنیت</h2>
+<div class="note"><strong>محدود به ادمین سایت:</strong> تمام مسیرهای این سند ابتدا از <code>auth:sanctum</code> و سپس از middleware نقش ادمین عبور می‌کنند. داشتن توکن معتبر به‌تنهایی کافی نیست؛ مقدار نقش کاربر باید <code>RoleEnum::ADMIN (1)</code> باشد.</div>
+<dl class="meta"><dt>Base URL</dt><dd><code>/api/v1/admin</code></dd><dt>Authentication</dt><dd><code>Bearer Token (Laravel Sanctum)</code></dd><dt>Content type</dt><dd><code>application/json</code></dd><dt>سطح دسترسی</dt><dd>فقط ادمین سایت</dd></dl>
+<pre><code>Authorization: Bearer &lt;ADMIN_SANCTUM_TOKEN&gt;
+Accept: application/json
+Content-Type: application/json</code></pre>
+<div class="grid">
+<div class="fact"><b>بدون توکن</b><span>درخواست پیش از اجرای middleware ادمین با HTTP 401 رد می‌شود.</span></div>
+<div class="fact"><b>توکن کاربر عادی</b><span>درخواست با HTTP 403 و پیام عدم دسترسی رد می‌شود.</span></div>
+<div class="fact"><b>Route binding</b><span>شناسه‌های کاربر و درخواست پکیج UUID هستند و به‌صورت implicit resolve می‌شوند.</span></div>
+<div class="fact"><b>اطلاعات حساس</b><span>password، remember_token و توکن‌های کاربر در هیچ پاسخ ادمینی نمایش داده نمی‌شوند.</span></div>
+</div>
+</section>
+<section class="section" id="conventions">
+<h2>قرارداد عمومی</h2>
+<p>پاسخ موفق غیرصفحه‌بندی‌شده در فیلد <code>data</code> قرار می‌گیرد. لیست‌ها علاوه بر داده، اطلاعات کامل صفحه‌بندی را برمی‌گردانند. همه زمان‌ها با قالب استاندارد serialization لاراول ارسال می‌شوند.</p>
+<pre><code>{
+  "success": true,
+  "message": "Operation successful",
+  "data": {},
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+<h3>مقادیر enum</h3>
+<div class="table-wrap"><table><thead><tr><th>نوع</th><th>مقدارها</th><th>کاربرد</th></tr></thead><tbody>
+<tr><td><code>RoleEnum</code></td><td><code>1 = ADMIN</code>، <code>2 = CUSTOMER</code></td><td>کنترل سطح دسترسی و تغییر نقش</td></tr>
+<tr><td><code>UserStatusEnum</code></td><td><code>0 = UNKNOWN</code>، <code>1 = OPEN_TO_WORK</code>، <code>2 = ACTIVE</code>، <code>3 = HIRED</code></td><td>فیلتر و نمایش وضعیت کاربر</td></tr>
+<tr><td><code>PackageRequestStatusEnum</code></td><td><code>1 = PENDING</code>، <code>2 = ACTIVATED</code>، <code>3 = CANCELED</code></td><td>صف و تاریخچه درخواست‌ها</td></tr>
+<tr><td><code>PackageTypeEnum</code></td><td><code>1 = FREE</code>، <code>2 = MONTHLY</code>، <code>3 = YEARLY</code></td><td>نوع پکیج در پاسخ‌ها</td></tr>
+</tbody></table></div>
+<h3>الگوی صفحه‌بندی</h3>
+<pre><code>{
+  "success": true,
+  "message": "Operation successful",
+  "data": [ ... ],
+  "pagination": {
+    "total": 42, "count": 15, "per_page": 15,
+    "current_page": 1, "total_pages": 3,
+    "from": 1, "to": 15,
+    "next_page_url": "...page=2", "prev_page_url": null,
+    "has_more_page": true, "on_last_page": false
+  },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+</section>
+<section class="section" id="users-list">
+<h2>مدیریت کاربران</h2>
+<article class="endpoint"><header class="endpoint-head"><span class="method">GET</span><span class="path">/api/v1/admin/users</span></header><div class="endpoint-body">
+<h3>لیست خلاصه و صفحه‌بندی‌شده کاربران</h3><p>کاربران را با جدیدترین ثبت‌نام در ابتدا برمی‌گرداند. داده‌های پایه، خلاصه پروفایل و پورتفولیو، اشتراک فعال و درخواست pending بدون بارگذاری تاریخچه کامل ارائه می‌شوند.</p>
+<div class="table-wrap"><table><thead><tr><th>پارامتر</th><th>نوع</th><th>توضیح</th></tr></thead><tbody>
+<tr><td><code>page</code></td><td>integer</td><td>شماره صفحه</td></tr><tr><td><code>per_page</code></td><td>integer</td><td>تعداد ردیف؛ در بازه ۱ تا ۱۰۰ محدود می‌شود.</td></tr>
+<tr><td><code>filter[search]</code></td><td>string</td><td>جست‌وجو در نام، نام خانوادگی، ایمیل، موبایل و دامنه</td></tr>
+<tr><td><code>filter[role]</code></td><td>integer</td><td>فیلتر نقش: ۱ ادمین، ۲ مشتری</td></tr><tr><td><code>filter[status]</code></td><td>integer</td><td>فیلتر وضعیت کاربر بر اساس enum</td></tr>
+<tr><td><code>sort</code></td><td>string</td><td><code>created_at</code>، <code>first_name</code>، <code>email</code>، <code>role</code> یا <code>status</code>؛ پیشوند <code>-</code> یعنی نزولی.</td></tr>
+</tbody></table></div>
+<pre><code>curl -G "https://example.com/api/v1/admin/users" \
+  -H "Authorization: Bearer &lt;ADMIN_TOKEN&gt;" \
+  -H "Accept: application/json" \
+  --data-urlencode "filter[search]=sara" \
+  --data-urlencode "filter[role]=2" \
+  --data-urlencode "sort=-created_at" \
+  --data-urlencode "per_page=15"</code></pre>
+<p><span class="status ok">200 OK</span></p>
+<pre><code>{
+  "success": true,
+  "message": "Operation successful",
+  "data": [{
+    "id": "018f5f8a-70ac-7a40-98e0-34ac18f87488",
+    "fullname": "سارا احمدی",
+    "email": "sara@example.com",
+    "phone": "09121234567",
+    "role": 2,
+    "status": 2,
+    "email_verified_at": "2026-08-02T08:40:00.000000Z",
+    "phone_verified_at": null,
+    "domain": "sara-ahmadi",
+    "registered_at": "2026-08-01T12:00:00.000000Z",
+    "profile": { "avatar": null, "logo": null },
+    "portfolio": { "template": "neon" },
+    "subscription_count": 2,
+    "package_request_count": 3,
+    "active_package": null,
+    "pending_package_request": null
+  }],
+  "pagination": { "total": 1, "count": 1, "per_page": 15,
+    "current_page": 1, "total_pages": 1, "from": 1, "to": 1,
+    "next_page_url": null, "prev_page_url": null,
+    "has_more_page": false, "on_last_page": true },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+</div></article>
+</section>
+<section class="section" id="user-detail">
+<article class="endpoint"><header class="endpoint-head"><span class="method">GET</span><span class="path">/api/v1/admin/users/{user}</span></header><div class="endpoint-body">
+<h3>جزئیات کامل یک کاربر</h3><p>اطلاعات حساب، profile، address، portfolio، اشتراک فعال، درخواست pending و تاریخچه کامل اشتراک‌ها و درخواست‌ها را برمی‌گرداند.</p>
+<pre><code>curl "https://example.com/api/v1/admin/users/018f5f8a-70ac-7a40-98e0-34ac18f87488" \
+  -H "Authorization: Bearer &lt;ADMIN_TOKEN&gt;" \
+  -H "Accept: application/json"</code></pre>
+<p><span class="status ok">200 OK</span></p>
+<pre><code>{
+  "success": true,
+  "message": "Operation successful",
+  "data": {
+    "id": "018f5f8a-70ac-7a40-98e0-34ac18f87488",
+    "fullname": "سارا احمدی",
+    "email": "sara@example.com",
+    "phone": "09121234567",
+    "role": 2, "status": 2,
+    "domain": "sara-ahmadi",
+    "registered_at": "2026-08-01T12:00:00.000000Z",
+    "profile": { "avatar": null, "logo": null },
+    "address": { "city": "تهران" },
+    "portfolio": { "template": "neon", "cv": null },
+    "active_package": {
+      "id": "01991a00-1111-7000-8000-000000000001",
+      "package": { "id": "01991a00-2222-7000-8000-000000000002",
+        "title": "ماهانه", "type": 2, "duration": 30,
+        "price_per_day": 10000, "yearly_offer": 0 },
+      "started_at": "2026-09-01T09:00:00.000000Z",
+      "expired_at": "2026-10-01T09:00:00.000000Z",
+      "days_left": 20, "is_expired": false
+    },
+    "pending_package_request": null,
+    "subscriptions": [ ... ],
+    "package_requests": [ ... ]
+  },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+<p><span class="status err">404 NOT FOUND</span> اگر UUID کاربر موجود نباشد.</p>
+</div></article>
+</section>
+<section class="section" id="role">
+<h2>تغییر نقش کاربر</h2>
+<article class="endpoint"><header class="endpoint-head"><span class="method patch">PATCH</span><span class="path">/api/v1/admin/users/{user}/role</span></header><div class="endpoint-body">
+<p>نقش یک کاربر دیگر را تغییر می‌دهد. ادمین واردشده نمی‌تواند نقش حساب خودش را تغییر دهد تا دسترسی مدیریتی ناخواسته از بین نرود.</p>
+<dl class="meta"><dt>Body</dt><dd><code>{ "role": 1 | 2 }</code></dd><dt>Validation</dt><dd>فیلد role اجباری و integer است و باید یکی از مقدارهای RoleEnum باشد.</dd></dl>
+<pre><code>curl -X PATCH \
+  "https://example.com/api/v1/admin/users/018f5f8a-70ac-7a40-98e0-34ac18f87488/role" \
+  -H "Authorization: Bearer &lt;ADMIN_TOKEN&gt;" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"role":1}'</code></pre>
+<p><span class="status ok">200 OK</span></p>
+<pre><code>{
+  "success": true,
+  "message": "Operation successful",
+  "data": {
+    "id": "018f5f8a-70ac-7a40-98e0-34ac18f87488",
+    "fullname": "سارا احمدی",
+    "email": "sara@example.com",
+    "phone": "09121234567",
+    "role": 1,
+    "status": 2,
+    "domain": "sara-ahmadi",
+    "registered_at": "2026-08-01T12:00:00.000000Z"
+  },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+<p><span class="status err">422 UNPROCESSABLE CONTENT</span> برای نقش نامعتبر یا تلاش برای تغییر نقش خود ادمین.</p>
+<pre><code>{
+  "success": false,
+  "message": { "exception": ["Validation failed"] },
+  "errors": {
+    "exception": ["امکان تغییر نقش حساب خودتان وجود ندارد."]
+  },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+</div></article>
+</section>
+<section class="section" id="requests">
+<h2>درخواست‌های پکیج</h2>
+<article class="endpoint"><header class="endpoint-head"><span class="method">GET</span><span class="path">/api/v1/admin/package-requests</span></header><div class="endpoint-body">
+<h3>صف انتظار و تاریخچه درخواست‌ها</h3><p>در حالت پیش‌فرض فقط درخواست‌های pending را از قدیمی‌ترین به جدیدترین نمایش می‌دهد تا ترتیب رسیدگی حفظ شود.</p>
+<div class="table-wrap"><table><thead><tr><th>پارامتر</th><th>نوع</th><th>توضیح</th></tr></thead><tbody>
+<tr><td><code>page</code> / <code>per_page</code></td><td>integer</td><td>صفحه و تعداد ردیف؛ per_page بین ۱ تا ۱۰۰ محدود می‌شود.</td></tr>
+<tr><td><code>filter[status]</code></td><td>integer | all</td><td>پیش‌فرض ۱ (pending). مقدارهای ۲ و ۳ تاریخچه فعال/لغوشده و <code>all</code> همه وضعیت‌ها را برمی‌گرداند.</td></tr>
+<tr><td><code>filter[search]</code></td><td>string</td><td>جست‌وجوی کاربر با نام، ایمیل، موبایل یا دامنه</td></tr>
+<tr><td><code>sort</code></td><td>string</td><td><code>created_at</code>، <code>activated_at</code> یا <code>status</code>؛ پیش‌فرض <code>created_at</code> صعودی است.</td></tr>
+</tbody></table></div>
+<pre><code>curl -G "https://example.com/api/v1/admin/package-requests" \
+  -H "Authorization: Bearer &lt;ADMIN_TOKEN&gt;" \
+  -H "Accept: application/json" \
+  --data-urlencode "filter[status]=1" \
+  --data-urlencode "per_page=15"</code></pre>
+<p><span class="status ok">200 OK</span></p>
+<pre><code>{
+  "success": true,
+  "message": "Operation successful",
+  "data": [{
+    "id": "01991a00-3333-7000-8000-000000000003",
+    "status": 1,
+    "asked_at": "2026-09-10T07:30:00.000000Z",
+    "activated_at": null,
+    "package": {
+      "id": "01991a00-2222-7000-8000-000000000002",
+      "title": "ماهانه", "type": 2, "duration": 30,
+      "price_per_day": 10000, "yearly_offer": 0
+    },
+    "subscription": null,
+    "user": {
+      "id": "018f5f8a-70ac-7a40-98e0-34ac18f87488",
+      "fullname": "سارا احمدی", "email": "sara@example.com",
+      "phone": "09121234567", "domain": "sara-ahmadi"
+    }
+  }],
+  "pagination": { "total": 1, "count": 1, "per_page": 15,
+    "current_page": 1, "total_pages": 1,
+    "has_more_page": false, "on_last_page": true },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+</div></article>
+</section>
+<section class="section" id="approve">
+<h2>تأیید و فعال‌سازی اشتراک</h2>
+<article class="endpoint"><header class="endpoint-head"><span class="method post">POST</span><span class="path">/api/v1/admin/package-requests/{packageRequest}/approve</span></header><div class="endpoint-body">
+<h3>تأیید درخواست پس از پرداخت تلگرامی</h3><p>این endpoint بعد از بررسی پرداخت خارج از سامانه توسط ادمین فراخوانی می‌شود. بدنه درخواست ندارد و دقیقاً همان پکیجی را فعال می‌کند که در PackageRequest ثبت شده است.</p>
+<div class="note"><strong>رفتار تضمین‌شده:</strong> درخواست با قفل دیتابیس داخل transaction دوباره خوانده می‌شود. فقط وضعیت pending قابل تأیید است؛ ساخت اشتراک، تغییر وضعیت به activated و اتصال <code>user_package_id</code> اتمیک هستند. فراخوانی تکراری اشتراک دوم نمی‌سازد و هیچ پیامکی ارسال نمی‌شود.</div>
+<pre><code>curl -X POST \
+  "https://example.com/api/v1/admin/package-requests/01991a00-3333-7000-8000-000000000003/approve" \
+  -H "Authorization: Bearer &lt;ADMIN_TOKEN&gt;" \
+  -H "Accept: application/json"</code></pre>
+<p><span class="status ok">200 OK</span></p>
+<pre><code>{
+  "success": true,
+  "message": "Operation successful",
+  "data": {
+    "package_request": {
+      "id": "01991a00-3333-7000-8000-000000000003",
+      "status": 2,
+      "asked_at": "2026-09-10T07:30:00.000000Z",
+      "activated_at": "2026-09-11T10:20:30.000000Z",
+      "package": {
+        "id": "01991a00-2222-7000-8000-000000000002",
+        "title": "ماهانه", "type": 2, "duration": 30,
+        "price_per_day": 10000, "yearly_offer": 0
+      }
+    },
+    "subscription": {
+      "id": "01991a00-4444-7000-8000-000000000004",
+      "package": {
+        "id": "01991a00-2222-7000-8000-000000000002",
+        "title": "ماهانه", "type": 2, "duration": 30,
+        "price_per_day": 10000, "yearly_offer": 0
+      },
+      "started_at": "2026-09-11T10:20:30.000000Z",
+      "expired_at": "2026-10-11T10:20:30.000000Z",
+      "days_left": 30,
+      "is_expired": false,
+      "created_at": "2026-09-11T10:20:30.000000Z"
+    }
+  },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+<p><span class="status err">409 CONFLICT</span> اگر درخواست قبلاً فعال یا لغو شده باشد.</p>
+<pre><code>{
+  "success": false,
+  "message": { "exception": ["Validation failed"] },
+  "errors": {
+    "exception": ["این درخواست دیگر در وضعیت انتظار نیست."]
+  },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+</div></article>
+</section>
+<section class="section" id="errors">
+<h2>پاسخ‌های خطا</h2>
+<div class="table-wrap"><table><thead><tr><th>HTTP</th><th>شرایط</th><th>اقدام کلاینت</th></tr></thead><tbody>
+<tr><td><span class="status err">401</span></td><td>توکن وجود ندارد، منقضی است یا معتبر نیست.</td><td>ورود مجدد و ارسال Bearer token معتبر</td></tr>
+<tr><td><span class="status err">403</span></td><td>کاربر احراز شده ولی نقش او ADMIN نیست.</td><td>این عملیات را در UI کاربران عادی نمایش ندهید.</td></tr>
+<tr><td><span class="status err">404</span></td><td>UUID کاربر یا PackageRequest پیدا نشد.</td><td>شناسه را بررسی یا داده لیست را تازه‌سازی کنید.</td></tr>
+<tr><td><span class="status err">409</span></td><td>درخواست پکیج دیگر pending نیست.</td><td>وضعیت صف را تازه‌سازی کنید؛ approval را تکرار نکنید.</td></tr>
+<tr><td><span class="status err">422</span></td><td>role نامعتبر است یا ادمین نقش خودش را تغییر می‌دهد.</td><td>خطای validation را کنار فیلد یا عملیات نمایش دهید.</td></tr>
+</tbody></table></div>
+<h3>دسترسی کاربر غیرادمین</h3>
+<pre><code>HTTP/1.1 403 Forbidden
+{
+  "success": false,
+  "message": { "exception": ["Forbidden"] },
+  "errors": {
+    "exception": ["شما اجازه دسترسی به این بخش را ندارید."]
+  },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+<h3>Validation نقش</h3>
+<pre><code>HTTP/1.1 422 Unprocessable Content
+{
+  "message": "The selected role is invalid.",
+  "errors": {
+    "role": ["The selected role is invalid."]
+  }
+}</code></pre>
+<h3>منبع پیدا نشد</h3>
+<pre><code>HTTP/1.1 404 Not Found
+{
+  "message": "No query results for model."
+}</code></pre>
+<p>جزئیات دقیق envelope خطاهای framework ممکن است بر اساس exception handler پروژه و تنظیمات محیط تفاوت جزئی داشته باشد؛ status code و قواعد عملیاتی بالا قرارداد اصلی کلاینت هستند.</p>
+</section>
+<section class="section">
+<h2>خلاصه پیاده‌سازی</h2>
+<div class="grid"><div class="fact"><b>مرز دسترسی مرکزی</b><span>پنج route زیر گروه مشترک Sanctum و EnsureUserIsAdmin قرار دارند.</span></div><div class="fact"><b>دو سطح اطلاعات کاربر</b><span>لیست سبک برای مدیریت روزانه و endpoint جدا برای تاریخچه کامل.</span></div><div class="fact"><b>Query قابل کنترل</b><span>جست‌وجو، فیلتر، sort و pagination با eager loading و بدون افشای داده حساس.</span></div><div class="fact"><b>فعال‌سازی ایمن</b><span>تأیید requestمحور، اتمیک، idempotent و بدون SMS.</span></div></div>
+</section>
+</main></div>
+<footer class="footer">Portify Admin API · نسخه ۱.۰ · آخرین بازبینی: ۲۰ شهریور ۱۴۰۵ / 11 September 2026</footer>
+</div>

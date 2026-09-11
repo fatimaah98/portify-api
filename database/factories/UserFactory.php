@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enum\RoleEnum;
+use App\Enum\UserStatusEnum;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -25,10 +27,14 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'first_name' => fake()->firstName(),
+            'last_name' => fake()->lastName(),
             'email' => fake()->unique()->safeEmail(),
+            'phone' => '09'.fake()->unique()->numerify('#########'),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'status' => UserStatusEnum::UNKNOWN,
+            'role' => RoleEnum::CUSTOMER,
             'remember_token' => Str::random(10),
         ];
     }
@@ -40,6 +46,20 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => RoleEnum::ADMIN,
+        ]);
+    }
+
+    public function customer(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => RoleEnum::CUSTOMER,
         ]);
     }
 }

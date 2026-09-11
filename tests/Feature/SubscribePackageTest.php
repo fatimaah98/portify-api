@@ -102,103 +102,110 @@ test('paid package selections create pending requests without activating a subsc
     $this->assertDatabaseCount('user_packages', 0);
 })->with('paid package types');
 
-test('repeating the same paid selection reuses its pending request', function () {
+test('repeating a paid selection is rejected while its request is pending', function () {
     $user = createSubscribeUser();
     $package = createSubscribePackage(PackageTypeEnum::MONTHLY);
     Sanctum::actingAs($user);
 
     $first = $this->postJson("/api/v1/panel/packages/{$package->id}/subscribe")->assertOk();
-    $second = $this->postJson("/api/v1/panel/packages/{$package->id}/subscribe")->assertOk();
 
-    expect($second->json('data.package_request.id'))
-        ->toBe($first->json('data.package_request.id'));
+    $this->postJson("/api/v1/panel/packages/{$package->id}/subscribe")
+        ->assertStatus(409)
+        ->assertJsonPath('success', false)
+        ->assertJsonPath('errors.exception.0', SubscribePackageService::PENDING_REQUEST_MESSAGE);
+
+    $this->assertDatabaseHas('package_requests', [
+        'id' => $first->json('data.package_request.id'),
+        'status' => PackageRequestStatusEnum::PENDING->value,
+    ]);
     $this->assertDatabaseCount('package_requests', 1);
     $this->assertDatabaseCount('user_packages', 0);
 });
 
-test('selecting another paid package cancels the previous pending request', function () {
+test('selecting another paid package is rejected while a request is pending', function () {
     $user = createSubscribeUser();
     $monthly = createSubscribePackage(PackageTypeEnum::MONTHLY);
     $yearly = createSubscribePackage(PackageTypeEnum::YEARLY);
     Sanctum::actingAs($user);
 
     $monthlyResponse = $this->postJson("/api/v1/panel/packages/{$monthly->id}/subscribe")->assertOk();
-    $yearlyResponse = $this->postJson("/api/v1/panel/packages/{$yearly->id}/subscribe")->assertOk();
+
+    $this->postJson("/api/v1/panel/packages/{$yearly->id}/subscribe")
+        ->assertStatus(409)
+        ->assertJsonPath('errors.exception.0', SubscribePackageService::PENDING_REQUEST_MESSAGE);
 
     $this->assertDatabaseHas('package_requests', [
         'id' => $monthlyResponse->json('data.package_request.id'),
-        'status' => PackageRequestStatusEnum::CANCELED->value,
-    ]);
-    $this->assertDatabaseHas('package_requests', [
-        'id' => $yearlyResponse->json('data.package_request.id'),
         'status' => PackageRequestStatusEnum::PENDING->value,
     ]);
-    $this->assertDatabaseCount('package_requests', 2);
+    $this->assertDatabaseMissing('package_requests', [
+        'package_id' => $yearly->id,
+    ]);
+    $this->assertDatabaseCount('package_requests', 1);
 });
 
-test('switching back to a paid package preserves request history', function () {
+test('a paid package can be requested after the previous request is canceled', function () {
     $user = createSubscribeUser();
     $monthly = createSubscribePackage(PackageTypeEnum::MONTHLY);
     $yearly = createSubscribePackage(PackageTypeEnum::YEARLY);
     Sanctum::actingAs($user);
 
-    $firstMonthly = $this->postJson("/api/v1/panel/packages/{$monthly->id}/subscribe")->assertOk();
-    $this->postJson("/api/v1/panel/packages/{$yearly->id}/subscribe")->assertOk();
-    $secondMonthly = $this->postJson("/api/v1/panel/packages/{$monthly->id}/subscribe")->assertOk();
+    $firstRequest = $this->postJson("/api/v1/panel/packages/{$monthly->id}/subscribe")
+        ->assertOk()
+        ->json('data.package_request');
 
-    expect($secondMonthly->json('data.package_request.id'))
-        ->not->toBe($firstMonthly->json('data.package_request.id'));
-    $this->assertDatabaseCount('package_requests', 3);
-    $this->assertDatabaseHas('package_requests', [
-        'id' => $firstMonthly->json('data.package_request.id'),
-        'status' => PackageRequestStatusEnum::CANCELED->value,
+    $user->packageRequests()->whereKey($firstRequest['id'])->update([
+        'status' => PackageRequestStatusEnum::CANCELED,
     ]);
+
+    $secondRequest = $this->postJson("/api/v1/panel/packages/{$yearly->id}/subscribe")
+        ->assertOk()
+        ->json('data.package_request');
+
+    expect($secondRequest['id'])->not->toBe($firstRequest['id']);
     $this->assertDatabaseHas('package_requests', [
-        'id' => $secondMonthly->json('data.package_request.id'),
+        'id' => $secondRequest['id'],
+        'package_id' => $yearly->id,
         'status' => PackageRequestStatusEnum::PENDING->value,
     ]);
+    $this->assertDatabaseCount('package_requests', 2);
 });
 
-test('selecting free cancels an existing paid request after activation succeeds', function () {
+test('selecting free is rejected while a paid request is pending', function () {
     $user = createSubscribeUser();
     $monthly = createSubscribePackage(PackageTypeEnum::MONTHLY);
     $free = createSubscribePackage(PackageTypeEnum::FREE);
     Sanctum::actingAs($user);
 
     $paidResponse = $this->postJson("/api/v1/panel/packages/{$monthly->id}/subscribe")->assertOk();
-    $freeResponse = $this->postJson("/api/v1/panel/packages/{$free->id}/subscribe")->assertOk();
 
-    $freeResponse
-        ->assertJsonPath('data.active_package.type', PackageTypeEnum::FREE->value)
-        ->assertJsonPath('data.package_request', null);
+    $this->postJson("/api/v1/panel/packages/{$free->id}/subscribe")
+        ->assertStatus(409)
+        ->assertJsonPath('errors.exception.0', SubscribePackageService::PENDING_REQUEST_MESSAGE);
+
     $this->assertDatabaseHas('package_requests', [
         'id' => $paidResponse->json('data.package_request.id'),
-        'status' => PackageRequestStatusEnum::CANCELED->value,
+        'status' => PackageRequestStatusEnum::PENDING->value,
     ]);
-    $this->assertDatabaseHas('user_packages', [
+    $this->assertDatabaseMissing('user_packages', [
         'user_id' => $user->id,
         'package_id' => $free->id,
     ]);
 });
 
-test('a failed free selection does not cancel an existing paid request', function () {
+test('a used free package is rejected without creating another subscription', function () {
     $user = createSubscribeUser();
     $free = createSubscribePackage(PackageTypeEnum::FREE);
-    $monthly = createSubscribePackage(PackageTypeEnum::MONTHLY);
     Sanctum::actingAs($user);
 
     $this->postJson("/api/v1/panel/packages/{$free->id}/subscribe")->assertOk();
-    $paidResponse = $this->postJson("/api/v1/panel/packages/{$monthly->id}/subscribe")->assertOk();
 
     $this->postJson("/api/v1/panel/packages/{$free->id}/subscribe")
         ->assertUnprocessable()
         ->assertJsonPath('success', false)
         ->assertJsonPath('errors.exception.0', SubscribePackageService::FREE_USED_MESSAGE);
 
-    $this->assertDatabaseHas('package_requests', [
-        'id' => $paidResponse->json('data.package_request.id'),
-        'status' => PackageRequestStatusEnum::PENDING->value,
-    ]);
+    $this->assertDatabaseCount('package_requests', 0);
     $this->assertDatabaseCount('user_packages', 1);
 });
 

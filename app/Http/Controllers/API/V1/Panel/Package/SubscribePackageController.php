@@ -8,6 +8,7 @@ use App\Http\Resources\V1\Panel\PackageRequest\PackageRequestResource;
 use App\Models\Package;
 use App\Services\V1\Panel\Package\SubscribePackageService;
 use App\Traits\ApiResponse;
+use DomainException;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -36,6 +37,8 @@ class SubscribePackageController extends Controller
                     ? new PackageRequestResource($result["package_request"])
                     : null,
             ]);
+        } catch (DomainException $exception) {
+            return $this->validationError($exception->getMessage(), code: 409);
         } catch (Exception $exception) {
             if ($exception->getMessage() !== SubscribePackageService::FREE_USED_MESSAGE) {
                 throw $exception;

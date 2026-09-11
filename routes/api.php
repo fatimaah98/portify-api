@@ -3,6 +3,7 @@
 use App\Http\Controllers\TestController;
 use App\Http\Middleware\CheckPackageExpiresMiddleware;
 use App\Http\Middleware\DetectUserDomainMiddleware;
+use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
 
 /**
@@ -49,6 +50,17 @@ Route::group([
         Route::group([], base_path("routes/api/panel-portfolio.php"));
         Route::group([], base_path("routes/api/panel-media.php"));
         Route::group([], base_path("routes/api/panel-package.php"));
+    });
+
+    /**
+     * admin Routes
+     */
+    Route::group([
+        "prefix" => "admin",
+        "as" => "admin.",
+        "middleware" => ["auth:sanctum", EnsureUserIsAdmin::class]
+    ], function () {
+        Route::group([], base_path("routes/api/admin.php"));
     });
 
     Route::any('test', TestController::class)->name('test');
