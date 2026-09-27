@@ -6,6 +6,7 @@ use App\Enum\UserStatusEnum;
 use App\Models\Package;
 use App\Models\Portfolio;
 use App\Models\User;
+use App\Services\UserDomainService;
 use App\Services\V1\Admin\User\UpdateUserRoleService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -100,4 +101,94 @@ it("rejects invalid roles and changing the admins own role", function () {
         ->assertJsonPath("errors.exception.0", UpdateUserRoleService::OWN_ROLE_MESSAGE);
 
     expect($admin->refresh()->role)->toBe(RoleEnum::ADMIN);
+});
+
+it("allows an admin to assign normalize and replace a users domain", function () {
+    $admin = User::factory()->admin()->create();
+    $user = User::factory()->customer()->create();
+    Sanctum::actingAs($admin);
+
+    $this->patchJson("/api/v1/admin/users/{$user->id}/domain", [
+        "domain" => " HTTPS://Portfolio.Example.COM/projects/one ",
+    ])->assertOk()
+        ->assertJsonPath("data.domain", "portfolio.example.com");
+
+    $this->patchJson("/api/v1/admin/users/{$user->id}/domain", [
+        "domain" => "new-domain.example.com",
+    ])->assertOk()
+        ->assertJsonPath("data.domain", "new-domain.example.com");
+
+    expect($user->refresh()->domain)->toBe("new-domain.example.com");
+});
+
+it("accepts the users current domain but rejects a domain owned by another user", function () {
+    $admin = User::factory()->admin()->create();
+    $user = User::factory()->customer()->create(["domain" => "current.example.com"]);
+    User::factory()->customer()->create(["domain" => "taken.example.com"]);
+    Sanctum::actingAs($admin);
+
+    $this->patchJson("/api/v1/admin/users/{$user->id}/domain", [
+        "domain" => "CURRENT.EXAMPLE.COM",
+    ])->assertOk()->assertJsonPath("data.domain", "current.example.com");
+
+    $this->patchJson("/api/v1/admin/users/{$user->id}/domain", [
+        "domain" => "taken.example.com",
+    ])->assertUnprocessable()->assertJsonValidationErrors("domain");
+
+    expect($user->refresh()->domain)->toBe("current.example.com");
+});
+
+it("rejects malformed domains and unknown users", function () {
+    $admin = User::factory()->admin()->create();
+    $user = User::factory()->customer()->create();
+    Sanctum::actingAs($admin);
+
+    foreach (["https://", "bad domain", "example.com:8080", "-bad.example.com"] as $domain) {
+        $this->patchJson("/api/v1/admin/users/{$user->id}/domain", [
+            "domain" => $domain,
+        ])->assertUnprocessable()->assertJsonValidationErrors("domain");
+    }
+
+    $this->patchJson(
+        "/api/v1/admin/users/00000000-0000-4000-8000-000000000000/domain",
+        ["domain" => "valid.example.com"]
+    )->assertNotFound();
+
+    expect($user->refresh()->domain)->toBeNull();
+});
+
+it("protects domain assignment from guests and customers", function () {
+    $user = User::factory()->customer()->create();
+
+    $this->patchJson("/api/v1/admin/users/{$user->id}/domain", [
+        "domain" => "valid.example.com",
+    ])->assertUnauthorized();
+
+    Sanctum::actingAs(User::factory()->customer()->create());
+    $this->patchJson("/api/v1/admin/users/{$user->id}/domain", [
+        "domain" => "valid.example.com",
+    ])->assertForbidden();
+
+    expect($user->refresh()->domain)->toBeNull();
+});
+
+it("keeps the domain assignment command overwrite and uniqueness rules", function () {
+    $user = User::factory()->customer()->create([
+        "phone" => "09121111111",
+        "domain" => "old.example.com",
+    ]);
+    User::factory()->customer()->create(["domain" => "taken.example.com"]);
+
+    $this->artisan("domains:assign {$user->phone} new.example.com")
+        ->expectsOutputToContain(UserDomainService::ALREADY_ASSIGNED_MESSAGE)
+        ->assertFailed();
+
+    $this->artisan("domains:assign {$user->phone} HTTPS://NEW.EXAMPLE.COM/path --force")
+        ->assertSuccessful();
+    expect($user->refresh()->domain)->toBe("new.example.com");
+
+    $this->artisan("domains:assign {$user->phone} taken.example.com --force")
+        ->expectsOutputToContain(UserDomainService::TAKEN_MESSAGE)
+        ->assertFailed();
+    expect($user->refresh()->domain)->toBe("new.example.com");
 });

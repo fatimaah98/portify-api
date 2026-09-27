@@ -12,7 +12,7 @@
 <div class="shell">
 <header class="mast"><div><div class="eyebrow">PORTIFY / API V1 / ADMIN</div><h1>راهنمای API ادمین</h1><p class="lead">قرارداد یکپارچه برای مدیریت کاربران، نقش‌ها و تأیید اشتراک‌هایی که پرداخت آن‌ها خارج از سامانه انجام شده است.</p></div><div class="stamp">Version 1.0<br>Admin access only</div></header>
 <div class="layout">
-<nav class="toc" aria-label="فهرست"><strong>در این سند</strong><a href="#security">دسترسی و امنیت</a><a href="#conventions">قرارداد عمومی</a><a href="#users-list">لیست کاربران</a><a href="#user-detail">جزئیات کاربر</a><a href="#role">تغییر نقش</a><a href="#requests">درخواست‌های پکیج</a><a href="#approve">تأیید اشتراک</a><a href="#errors">خطاها</a></nav>
+<nav class="toc" aria-label="فهرست"><strong>در این سند</strong><a href="#security">دسترسی و امنیت</a><a href="#conventions">قرارداد عمومی</a><a href="#users-list">لیست کاربران</a><a href="#user-detail">جزئیات کاربر</a><a href="#role">تغییر نقش</a><a href="#domain">تعیین دامنه</a><a href="#requests">درخواست‌های پکیج</a><a href="#approve">تأیید اشتراک</a><a href="#errors">خطاها</a></nav>
 <main>
 <section class="section" id="security">
 <h2>دسترسی و امنیت</h2>
@@ -180,6 +180,42 @@ Content-Type: application/json</code></pre>
     "exception": ["امکان تغییر نقش حساب خودتان وجود ندارد."]
   },
   "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+</div></article>
+</section>
+<section class="section" id="domain">
+<h2>تعیین دامنه کاربر</h2>
+<article class="endpoint"><header class="endpoint-head"><span class="method patch">PATCH</span><span class="path">/api/v1/admin/users/{user}/domain</span></header><div class="endpoint-body">
+<p>برای کاربر مشخص‌شده دامنه ثبت می‌کند یا دامنه فعلی او را جایگزین می‌کند. این endpoint فقط برای ادمین سایت است و به پارامتر <code>force</code> نیاز ندارد.</p>
+<dl class="meta"><dt>Body</dt><dd><code>{ "domain": "https://Portfolio.Example.com/path" }</code></dd><dt>Normalize</dt><dd>فاصله ابتدا و انتها و پروتکل حذف، حروف کوچک و path کنار گذاشته می‌شود.</dd></dl>
+<pre><code>curl -X PATCH \
+  "https://example.com/api/v1/admin/users/018f5f8a-70ac-7a40-98e0-34ac18f87488/domain" \
+  -H "Authorization: Bearer &lt;ADMIN_TOKEN&gt;" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"domain":"https://Portfolio.Example.com/projects/one"}'</code></pre>
+<p><span class="status ok">200 OK</span></p>
+<pre><code>{
+  "success": true,
+  "message": "Operation successful",
+  "data": {
+    "id": "018f5f8a-70ac-7a40-98e0-34ac18f87488",
+    "fullname": "سارا احمدی",
+    "email": "sara@example.com",
+    "phone": "09121234567",
+    "role": 2,
+    "status": 2,
+    "domain": "portfolio.example.com",
+    "registered_at": "2026-08-01T12:00:00.000000Z"
+  },
+  "timestamp": "2026-09-11T10:20:30.000000Z"
+}</code></pre>
+<p><span class="status err">422 UNPROCESSABLE CONTENT</span> اگر دامنه خالی یا نامعتبر باشد، یا قبلاً متعلق به کاربر دیگری باشد. ارسال دوباره دامنه فعلی همان کاربر موفق و بدون تغییر است. UUID ناموجود پاسخ 404 دریافت می‌کند.</p>
+<pre><code>{
+  "message": "The domain has already been taken.",
+  "errors": {
+    "domain": ["The domain has already been taken."]
+  }
 }</code></pre>
 </div></article>
 </section>
