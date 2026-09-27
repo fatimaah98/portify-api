@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Concerns\HasVersion4Uuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(["user_id", "skill_id", "percent"])]
+#[Fillable(["user_id", "skill_id", "percent", "description"])]
 class UserSkill extends Model
 {
     use HasVersion4Uuids;

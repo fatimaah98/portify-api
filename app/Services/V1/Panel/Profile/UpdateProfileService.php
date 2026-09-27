@@ -71,7 +71,13 @@ class UpdateProfileService
                 $id = Skill::firstOrCreate([
                     "title" => $skill->title,
                 ]);
-                $user->skills()->attach($id, ['percent' => $skill->percent]);
+                $pivot = ['percent' => $skill->percent];
+                /* description is optional: only write it when the panel actually sent a value,
+                   otherwise leave the nullable column empty */
+                if (!($skill->description instanceof Optional) && !is_null($skill->description)) {
+                    $pivot['description'] = $skill->description;
+                }
+                $user->skills()->attach($id, $pivot);
             }
         }
         return $user->refresh();

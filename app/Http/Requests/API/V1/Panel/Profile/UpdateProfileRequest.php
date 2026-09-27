@@ -43,6 +43,7 @@ class UpdateProfileRequest extends FormRequest
             "skills" => ['nullable', 'array'],
             "skills.*.title" => ['nullable', 'string'],
             "skills.*.percent" => ['nullable', 'integer', "min:0", "max:100"],
+            "skills.*.description" => ['nullable', 'string'],
         ];
     }
 

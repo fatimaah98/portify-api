@@ -21,6 +21,7 @@ class SkillResource extends JsonResource
         return [
             "title" => $this->skill->title,
             "percent" => $this->percent,
+            "description" => $this->description,
         ];
     }
 }
