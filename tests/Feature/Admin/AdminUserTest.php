@@ -42,16 +42,16 @@ it("returns complete user details with portfolio subscriptions and package reque
     $admin = User::factory()->admin()->create();
     $user = User::factory()->customer()->create(["domain" => "target"]);
     $package = Package::query()->create([
-        "title" => "monthly",
+        "title" => "quarterly",
         "type" => 2,
-        "duration" => 30,
+        "duration" => 90,
         "price_per_day" => 10,
         "yearly_offer" => 0,
     ]);
     $subscription = $user->packages()->create([
         "package_id" => $package->id,
         "started_at" => now(),
-        "expired_at" => now()->addDays(30),
+        "expired_at" => now()->addDays(90),
     ]);
     $packageRequest = $user->packageRequests()->create([
         "package_id" => $package->id,

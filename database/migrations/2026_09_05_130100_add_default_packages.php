@@ -15,7 +15,7 @@ return new class extends Migration {
            PackageSeeder covers a fresh install; this keeps an existing database in the same shape. */
         $plans = [
             PackageTypeEnum::FREE->value => ["title" => "free", "duration" => 5, "price_per_day" => 0, "yearly_offer" => 0],
-            PackageTypeEnum::MONTHLY->value => ["title" => "monthly", "duration" => 30, "price_per_day" => 9.96, "yearly_offer" => 20],
+            PackageTypeEnum::QUARTERLY->value => ["title" => "monthly", "duration" => 30, "price_per_day" => 9.96, "yearly_offer" => 20],
             PackageTypeEnum::YEARLY->value => ["title" => "yearly", "duration" => 365, "price_per_day" => 9.96, "yearly_offer" => 20],
         ];
         foreach ($plans as $type => $plan) {

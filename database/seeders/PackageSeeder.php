@@ -18,14 +18,14 @@ class PackageSeeder extends Seeder
             "type" => PackageTypeEnum::FREE,
         ], [
             "title" => "free",
-            "duration" => 5,
+            "duration" => 30,
             "price_per_day" => 0,
         ]);
         Package::firstOrCreate([
-            "type" => PackageTypeEnum::MONTHLY,
+            "type" => PackageTypeEnum::QUARTERLY,
         ], [
-            "title" => "monthly",
-            "duration" => 30,
+            "title" => "quarterly",
+            "duration" => 90,
             "price_per_day" => 9.96,
             "yearly_offer" => 20,
         ]);

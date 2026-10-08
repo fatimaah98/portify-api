@@ -26,8 +26,8 @@ function createSubscribePackage(PackageTypeEnum $type): Package
         'title' => strtolower($type->name),
         'type' => $type,
         'duration' => match ($type) {
-            PackageTypeEnum::FREE => 5,
-            PackageTypeEnum::MONTHLY => 30,
+            PackageTypeEnum::FREE => 30,
+            PackageTypeEnum::QUARTERLY => 90,
             PackageTypeEnum::YEARLY => 365,
         },
         'price_per_day' => $type === PackageTypeEnum::FREE ? 0 : 9.96,
@@ -36,7 +36,7 @@ function createSubscribePackage(PackageTypeEnum $type): Package
 }
 
 dataset('paid package types', [
-    'monthly' => PackageTypeEnum::MONTHLY,
+    'quarterly' => PackageTypeEnum::QUARTERLY,
     'yearly' => PackageTypeEnum::YEARLY,
 ]);
 
@@ -104,7 +104,7 @@ test('paid package selections create pending requests without activating a subsc
 
 test('repeating a paid selection is rejected while its request is pending', function () {
     $user = createSubscribeUser();
-    $package = createSubscribePackage(PackageTypeEnum::MONTHLY);
+    $package = createSubscribePackage(PackageTypeEnum::QUARTERLY);
     Sanctum::actingAs($user);
 
     $first = $this->postJson("/api/v1/panel/packages/{$package->id}/subscribe")->assertOk();
@@ -124,18 +124,18 @@ test('repeating a paid selection is rejected while its request is pending', func
 
 test('selecting another paid package is rejected while a request is pending', function () {
     $user = createSubscribeUser();
-    $monthly = createSubscribePackage(PackageTypeEnum::MONTHLY);
+    $quarterly = createSubscribePackage(PackageTypeEnum::QUARTERLY);
     $yearly = createSubscribePackage(PackageTypeEnum::YEARLY);
     Sanctum::actingAs($user);
 
-    $monthlyResponse = $this->postJson("/api/v1/panel/packages/{$monthly->id}/subscribe")->assertOk();
+    $quarterlyResponse = $this->postJson("/api/v1/panel/packages/{$quarterly->id}/subscribe")->assertOk();
 
     $this->postJson("/api/v1/panel/packages/{$yearly->id}/subscribe")
         ->assertStatus(409)
         ->assertJsonPath('errors.exception.0', SubscribePackageService::PENDING_REQUEST_MESSAGE);
 
     $this->assertDatabaseHas('package_requests', [
-        'id' => $monthlyResponse->json('data.package_request.id'),
+        'id' => $quarterlyResponse->json('data.package_request.id'),
         'status' => PackageRequestStatusEnum::PENDING->value,
     ]);
     $this->assertDatabaseMissing('package_requests', [
@@ -146,11 +146,11 @@ test('selecting another paid package is rejected while a request is pending', fu
 
 test('a paid package can be requested after the previous request is canceled', function () {
     $user = createSubscribeUser();
-    $monthly = createSubscribePackage(PackageTypeEnum::MONTHLY);
+    $quarterly = createSubscribePackage(PackageTypeEnum::QUARTERLY);
     $yearly = createSubscribePackage(PackageTypeEnum::YEARLY);
     Sanctum::actingAs($user);
 
-    $firstRequest = $this->postJson("/api/v1/panel/packages/{$monthly->id}/subscribe")
+    $firstRequest = $this->postJson("/api/v1/panel/packages/{$quarterly->id}/subscribe")
         ->assertOk()
         ->json('data.package_request');
 
@@ -173,11 +173,11 @@ test('a paid package can be requested after the previous request is canceled', f
 
 test('selecting free is rejected while a paid request is pending', function () {
     $user = createSubscribeUser();
-    $monthly = createSubscribePackage(PackageTypeEnum::MONTHLY);
+    $quarterly = createSubscribePackage(PackageTypeEnum::QUARTERLY);
     $free = createSubscribePackage(PackageTypeEnum::FREE);
     Sanctum::actingAs($user);
 
-    $paidResponse = $this->postJson("/api/v1/panel/packages/{$monthly->id}/subscribe")->assertOk();
+    $paidResponse = $this->postJson("/api/v1/panel/packages/{$quarterly->id}/subscribe")->assertOk();
 
     $this->postJson("/api/v1/panel/packages/{$free->id}/subscribe")
         ->assertStatus(409)
@@ -236,14 +236,14 @@ test('a paid package can be requested while the free package remains active', fu
 test('the admin activation command activates the requested paid package', function () {
     $phone = '09120000000';
     $user = createSubscribeUser('paid@example.com', $phone);
-    $package = createSubscribePackage(PackageTypeEnum::MONTHLY);
+    $package = createSubscribePackage(PackageTypeEnum::QUARTERLY);
     Sanctum::actingAs($user);
 
     $request = $this->postJson("/api/v1/panel/packages/{$package->id}/subscribe")
         ->assertOk()
         ->json('data.package_request');
 
-    $this->artisan("packages:activate {$phone} monthly")
+    $this->artisan("packages:activate {$phone} quarterly")
         ->expectsOutputToContain("[{$package->title}] is active until")
         ->assertSuccessful();
 

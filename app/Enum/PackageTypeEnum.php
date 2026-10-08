@@ -5,7 +5,7 @@ namespace App\Enum;
 enum PackageTypeEnum: int
 {
     case FREE = 1;
-    case MONTHLY = 2;
+    case QUARTERLY = 2;
     case YEARLY = 3;
 
     /**
@@ -16,7 +16,7 @@ enum PackageTypeEnum: int
     {
         return match (strtolower($name)) {
             "free" => self::FREE,
-            "monthly" => self::MONTHLY,
+            "quarterly" => self::QUARTERLY,
             "yearly" => self::YEARLY,
             default => null,
         };

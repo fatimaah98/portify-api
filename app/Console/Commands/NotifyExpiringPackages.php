@@ -54,7 +54,7 @@ class NotifyExpiringPackages extends Command
             ->whereNotNull("expired_at")
             ->where("expired_at", ">", Carbon::now())
             ->where("expired_at", "<=", Carbon::now()->addDays($days))
-            /* a plan shorter than the window would be warned the day it starts, which is the 5 day trial */
+            /* a plan shorter than the window would be warned the day it starts */
             ->whereHas("package", fn(Builder $query) => $query->where("duration", ">", $days))
             ->get();
         foreach ($userPackages as $userPackage) {

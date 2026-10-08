@@ -17,7 +17,7 @@ return new class extends Migration {
         });
         /* rows created before this column: a year or longer is the yearly plan, shorter is the monthly one */
         DB::table("packages")->where("duration", ">=", 365)->update(["type" => PackageTypeEnum::YEARLY->value]);
-        DB::table("packages")->whereBetween("duration", [1, 364])->update(["type" => PackageTypeEnum::MONTHLY->value]);
+        DB::table("packages")->whereBetween("duration", [1, 364])->update(["type" => PackageTypeEnum::QUARTERLY->value]);
     }
 
     /**

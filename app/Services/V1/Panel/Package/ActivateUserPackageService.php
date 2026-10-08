@@ -13,7 +13,7 @@ class ActivateUserPackageService
     /**
      * The only place a paid subscription row is written, so one activation and a bulk one can never
      * disagree about the period. A second writer that computes expired_at on its own is how a row
-     * ends up naming the monthly plan with most of a year left on it.
+     * ends up naming the quarterly plan with most of a year left on it.
      */
     public function execute(User $user, Package $package): UserPackage
     {

@@ -25,12 +25,12 @@ class ActivatePackageForEveryUser extends Command
     {
         $type = PackageTypeEnum::tryFromName($this->argument("type"));
         if (!$type) {
-            $this->error("The type must be one of monthly or yearly.");
+            $this->error("The type must be one of quarterly or yearly.");
             return self::FAILURE;
         }
         /* the trial is once per user and is meant to be asked for, so it is not handed out in bulk */
         if ($type === PackageTypeEnum::FREE) {
-            $this->error("The free plan is once per user and is never given in bulk. Use monthly or yearly.");
+            $this->error("The free plan is once per user and is never given in bulk. Use quarterly or yearly.");
             return self::FAILURE;
         }
         $package = Package::firstWhere("type", $type);

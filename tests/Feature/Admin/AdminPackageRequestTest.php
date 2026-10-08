@@ -12,12 +12,12 @@ use Laravel\Sanctum\Sanctum;
 
 uses(RefreshDatabase::class);
 
-function createAdminPackage(PackageTypeEnum $type = PackageTypeEnum::MONTHLY): Package
+function createAdminPackage(PackageTypeEnum $type = PackageTypeEnum::QUARTERLY): Package
 {
     return Package::query()->create([
         "title" => strtolower($type->name),
         "type" => $type,
-        "duration" => $type === PackageTypeEnum::YEARLY ? 365 : 30,
+        "duration" => $type === PackageTypeEnum::YEARLY ? 365 : 90,
         "price_per_day" => 10,
         "yearly_offer" => $type === PackageTypeEnum::YEARLY ? 20 : 0,
     ]);

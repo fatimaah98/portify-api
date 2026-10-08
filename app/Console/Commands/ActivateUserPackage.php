@@ -25,7 +25,7 @@ class ActivateUserPackage extends Command
         }
         $type = PackageTypeEnum::tryFromName($this->argument("type"));
         if (!$type) {
-            $this->error("The type must be one of free, monthly or yearly.");
+            $this->error("The type must be one of free, quarterly or yearly.");
             return self::FAILURE;
         }
         /* the trial is once per user and is never renewed, so the command may not hand out a second one */

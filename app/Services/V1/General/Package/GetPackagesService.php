@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 class GetPackagesService
 {
     /**
-     * The plan catalog. Ordered by type so the list reads free, monthly, yearly like the pricing page does.
+     * The plan catalog. Ordered by type so the list reads free, quarterly, yearly like the pricing page does.
      */
     public function execute(): AnonymousResourceCollection
     {
