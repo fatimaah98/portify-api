@@ -24,7 +24,7 @@ return [
     // because the list is edited by hand in the server .env and a stray space breaks the match.
     'allowed_origins' => array_filter(array_map('trim', explode(',', env(
         'CORS_ALLOWED_ORIGINS',
-        'https://portify.ir,https://www.portify.ir,https://dashboard.portify.ir,http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173'
+        'https://portify.ir,https://www.portify.ir,https://dashboard.portify.ir,http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173,https://admin-panel.portify.ir/'
     )))),
 
     'allowed_origins_patterns' => [],
